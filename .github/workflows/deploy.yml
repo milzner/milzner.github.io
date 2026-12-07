@@ -31,7 +31,9 @@ jobs:
         with:
           # Publishers (Sage, Taylor & Francis) answer bots with 403/429 although the links work
           # for people; accept those, but still fail on real dead links (404 etc.).
-          args: --no-progress --root-dir "${{ github.workspace }}/_site" --max-retries 2 --accept "200..=299,403,429" "_site/**/*.html"
+          # Absolute URLs to this site (canonical, og:url) are skipped: they point at the
+          # version being deployed; internal links are checked locally via --root-dir.
+          args: --no-progress --root-dir "${{ github.workspace }}/_site" --max-retries 2 --accept "200..=299,403,429" --exclude "^https://milzner\.github\.io" "_site/**/*.html"
           fail: true
 
       - uses: actions/upload-pages-artifact@v3

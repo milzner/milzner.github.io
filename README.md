@@ -10,7 +10,7 @@ Personal website and CV of Miriam Milzner: **[milzner.github.io](https://milzner
 | [`/cv/#academic`](https://milzner.github.io/cv/#academic) | Direct link to the academic view |
 | [`/contact/`](https://milzner.github.io/contact/) | Contact details |
 
-Both CV pages print cleanly to A4 (**Save as PDF** button).
+Both CV views print cleanly to A4 (**Save as PDF** button).
 
 ## How it works
 
@@ -27,8 +27,8 @@ static/        ─┼─►  build.py  ─►  _site/  ─►  GitHub Pages
 
 - **One source of truth:** a change in `cv.toml` updates the website and both CVs.
 - **Validated:** the build fails on unknown audience tags, malformed dates or missing fields.
-- **Fast and accessible:** semantic HTML, no client-side JavaScript beyond the print
-  button, system fonts, dark mode, skip link, visible focus states.
+- **Fast and accessible:** semantic HTML, only a few lines of JavaScript (CV view
+  switch, print button; everything is readable without it), system fonts, dark mode, skip link, visible focus states.
 - **CI/CD:** GitHub Actions builds the site, checks all links with
   [lychee](https://github.com/lycheeverse/lychee) and deploys to GitHub Pages.
 
