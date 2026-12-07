@@ -22,25 +22,6 @@ intro = [
   "I share code and data openly and build reproducible pipelines, because research on public communication should itself be accountable.",
 ]
 
-# Summaries: currently NOT shown on the site (the CV views start with Skills /
-# Education). Kept here as text you can reuse, e.g. in cover letters or forms.
-summary_industry = """
-I investigate how coordinated actors manipulate online platforms, and how far \
-coordinated behavior actually amounts to manipulation. I detect coordinated \
-communities with multilayer networks that link accounts through similar video, \
-text and links, calibrated against each platform's baseline, and characterize \
-them with validated LLM-based methods. I co-developed the embedding-based \
-detection tool coorsim, have published peer-reviewed work on attributing social \
-media manipulation, and report findings to researchers, policymakers and the public.
-"""
-
-summary_academic = """
-I am a research associate and PhD candidate at Freie Universität Berlin and the \
-Weizenbaum Institute. Drawing from Communication Science and Computational Social \
-Science, I analyze the dynamics of online mobilization and (automated and \
-coordinated) information manipulation.
-"""
-
 [[profile.links]]
 label = "GitHub"
 url = "https://github.com/milzner"
