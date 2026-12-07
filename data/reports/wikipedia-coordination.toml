@@ -1,0 +1,118 @@
+# Report: rendered at /reports/<slug>/
+#
+# Written for a non-specialist audience (policy, trust & safety, journalists).
+# Technical detail lives in the linked repository, not here.
+#
+# draft = true  → page is built for local preview only: not linked anywhere,
+#                 excluded from the sitemap, marked noindex.
+# Confidence levels: high | moderate | low (definitions are shown on the page).
+
+slug = "wikipedia-coordination"
+draft = true
+date = "2026-12"
+
+# The GitHub repository with code, pipeline and evaluation.
+# Linked in the report header and in the "For technical readers" section.
+# The repo must be PUBLIC before setting draft = false; otherwise readers get a 404
+# (and the CI link check fails, which stops the deploy).
+repo = "https://github.com/milzner/wikipedia-coordination"
+
+title = "TODO: One-line headline that states the finding"
+subtitle = "TODO: What was investigated, where, and when"
+
+# Shown on the home page card once published (2–3 sentences).
+summary = """
+TODO: What I looked for on Wikipedia, what I found, and why it matters.
+"""
+
+# ---------------------------------------------------------------------------
+# Bottom line up front: what a busy reader needs if they read nothing else.
+# ---------------------------------------------------------------------------
+
+bottom_line = """
+TODO: The single assessment, stated plainly, e.g. "A network of N accounts \
+coordinated edits on X articles to promote Y. This is likely / unlikely \
+to be organic activity."
+"""
+confidence = "moderate"
+
+key_findings = [
+  "TODO: Finding 1, one sentence",
+  "TODO: Finding 2, one sentence",
+  "TODO: Finding 3, one sentence",
+]
+
+# ---------------------------------------------------------------------------
+# Scope: what was examined, so readers can judge the reach of the claims.
+# ---------------------------------------------------------------------------
+
+scope = """
+TODO: Language edition(s), articles or topic area, time period, data sources \
+(edit histories, edit summaries, added links, publicly documented sockpuppet cases).
+"""
+
+# ---------------------------------------------------------------------------
+# What this does and does not show.
+# ---------------------------------------------------------------------------
+
+caveats = [
+  "TODO: Alternative explanation considered and why it is less likely",
+  "TODO: Limits of the data or method",
+]
+
+implications = [
+  "TODO: What platforms, editors or policymakers could do with this",
+]
+
+# ---------------------------------------------------------------------------
+# For technical readers.
+# ---------------------------------------------------------------------------
+
+methods = """
+TODO: Two to three sentences on the method (coorsim-based multilayer \
+coordination networks, per-layer baseline calibration, evaluation against \
+confirmed sockpuppet cases), with headline evaluation metrics.
+"""
+
+ethics = """
+Only public data and closed, publicly documented cases were used. Account names \
+are pseudonymized. TODO: adjust if needed.
+"""
+
+# Note: all plain keys must come BEFORE the [[findings]] / [[steps]] tables (TOML rule).
+
+# ---------------------------------------------------------------------------
+# Findings: each with its evidence and its own confidence.
+# ---------------------------------------------------------------------------
+
+[[findings]]
+title = "TODO: Finding 1"
+text = "TODO: What happened, in plain language."
+evidence = "TODO: The concrete indicators that support it (timing, shared links, similar edits, account age …)."
+confidence = "high"
+
+[[findings]]
+title = "TODO: Finding 2"
+text = "TODO"
+evidence = "TODO"
+confidence = "moderate"
+
+# ---------------------------------------------------------------------------
+# How I found it: the pivot path, from first signal to the full picture.
+# ---------------------------------------------------------------------------
+
+[[steps]]
+title = "Starting signal"
+text = "TODO: What first looked suspicious."
+
+[[steps]]
+title = "Pivot"
+text = "TODO: Which signal connected the accounts (similar edits, shared links, timing)."
+
+[[steps]]
+title = "Mapping the network"
+text = "TODO: How the multilayer network and community detection revealed the full group."
+
+[[steps]]
+title = "Assessment"
+text = "TODO: Which weak indicators added up, and what was checked against the platform baseline."

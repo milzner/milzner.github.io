@@ -1,0 +1,584 @@
+# Single source of truth for the website and both CV variants.
+#
+# Audience tags: every entry may set `audience = ["industry", "academic"]`.
+# If omitted, the entry appears in both variants.
+# Dates are "YYYY-MM"; end = "present" for ongoing positions.
+
+[profile]
+name = "Miriam Milzner"
+location = "Berlin, Germany"
+email = "miriam.milzner@gmail.com"
+
+# Portrait on the home page (swap the file in static/img/ when the new photo is ready).
+photo = "/img/portrait.jpg"
+photo_alt = "Portrait of Miriam Milzner"
+
+# Short headline under the name (home page and CV) and a personal intro in first person.
+headline_home ="PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
+
+intro = [
+  "Not every coordinated campaign is manipulation, and not every manipulation does harm. Telling them apart is what I do.",
+  "I detect coordinated behavior at scale with multilayer networks and text-as-data methods, then assess it with validated LLM annotation and close reading. Patterns are easy to find; judging what they mean takes careful, transparent interpretation.",
+  "I share code and data openly and build reproducible pipelines, because research on public communication should itself be accountable.",
+]
+
+# Summaries: currently NOT shown on the site (the CV views start with Skills /
+# Education). Kept here as text you can reuse, e.g. in cover letters or forms.
+summary_industry = """
+I investigate how coordinated actors manipulate online platforms, and how far \
+coordinated behavior actually amounts to manipulation. I detect coordinated \
+communities with multilayer networks that link accounts through similar video, \
+text and links, calibrated against each platform's baseline, and characterize \
+them with validated LLM-based methods. I co-developed the embedding-based \
+detection tool coorsim, have published peer-reviewed work on attributing social \
+media manipulation, and report findings to researchers, policymakers and the public.
+"""
+
+summary_academic = """
+I am a research associate and PhD candidate at Freie Universität Berlin and the \
+Weizenbaum Institute. Drawing from Communication Science and Computational Social \
+Science, I analyze the dynamics of online mobilization and (automated and \
+coordinated) information manipulation.
+"""
+
+[[profile.links]]
+label = "GitHub"
+url = "https://github.com/milzner"
+
+# TODO: add if you have them
+# [[profile.links]]
+# label = "LinkedIn"
+# url = "https://www.linkedin.com/in/..."
+# [[profile.links]]
+# label = "Google Scholar"
+# url = "https://scholar.google.com/citations?user=..."
+# [[profile.links]]
+# label = "ORCID"
+# url = "https://orcid.org/..."
+
+# ---------------------------------------------------------------------------
+# Skills: industry CV shows them near the top; academic CV at the end.
+# ---------------------------------------------------------------------------
+
+[[skills]]
+group = "Detection & analysis"
+items = [
+  "Coordinated inauthentic behavior detection",
+  "Network analysis",
+  "Multimodal content analysis (text, image, video)",
+  "LLM-based annotation & evaluation",
+  "Attribution of influence operations",
+]
+
+[[skills]]
+group = "Programming"
+items = [
+  "R (advanced; tidyverse, quanteda, package development)",
+  "Python (pandas, scikit-learn, transformers)",
+]
+
+[[skills]]
+group = "Data"
+items = [
+  "Social media data collection via APIs & scraping",
+  "Cross-platform, multilingual datasets",
+  "Cloud & HPC (de.NBI Cloud)",
+]
+
+[[skills]]
+group = "Workflow"
+items = [
+  "Git/GitHub",
+  "Quarto",
+  "Reproducible research",
+  "AI-assisted programming (Claude Code)",
+]
+
+[[languages]]
+name = "German"
+level = "native"
+
+[[languages]]
+name = "English"
+level = "C1"
+
+[[languages]]
+name = "Spanish"
+level = "B1"
+
+[[languages]]
+name = "French"
+level = "A2"
+
+# ---------------------------------------------------------------------------
+# Highlights: shown as cards on the home page and in the industry CV.
+# status: published | accepted | ongoing
+# Only show results that are already public (talks, published papers).
+# ---------------------------------------------------------------------------
+
+[[projects]]
+title = "Multimodal campaigns in the TikTok migration debate"
+# Short text for the home page card; `summary` (+ `findings`) is used in the CV.
+short = "On TikTok, imitation is how people participate. I build multilayer networks of video, text and link similarity to find coordinated communities and assess how far they amount to manipulation."
+status = "ongoing"
+venue = "PhD project"
+summary = """
+On TikTok, imitation is how people participate, so similarity alone proves little. \
+I build multilayer coordination networks, with one layer each for video, text and \
+links based on coorsim's embedding similarity, and calibrate every layer against \
+its own platform baseline. Community detection then surfaces coordinated \
+communities, which I assess by summing weak indicators of deception, content, \
+motive and orchestration.
+"""
+tags = ["TikTok", "multimodal embeddings", "multilayer networks"]
+
+[[projects]]
+title = "Climate advocacy or manipulation? Coordination during COP26 & COP27"
+# Short text for the home page card; `summary` (+ `findings`) is used in the CV.
+short = "In 5.8 million tweets around two UN climate summits, we found 53 coordinated communities, 13 of them manipulative. Climate denial was rare; most campaigns hijacked the summits' attention for other causes."
+status = "accepted"
+venue = "International Journal of Communication"
+summary = """
+We searched 5.8 million tweets from the UN climate summits COP26 and COP27 for \
+networks of accounts posting semantically similar messages within minutes. \
+Combining coorsim with network analysis, validated LLM summaries and qualitative \
+triangulation, we detected 53 coordinated communities and identified 13 as manipulative.
+"""
+findings = """
+Manipulation came in five types, from coordinated repliers and fake government \
+supporters to amplified grassroots, fake news networks and crypto spam. Coordinated \
+climate denial was rare: most campaigns hijacked the summits' attention for other \
+political causes. Coordination, manipulation and harm do not necessarily coincide.
+"""
+tags = ["X/Twitter", "coorsim", "LLM summaries", "triangulation"]
+links = [{ label = "coorsim on GitHub", url = "https://github.com/thieled/coorsim" }]
+# TODO once public: { label = "Code & data", url = "https://doi.org/10.7910/DVN/S0BIJD" }
+
+[[projects]]
+title = "Who is behind a campaign? Attributing coordinated manipulation"
+# Short text for the home page card; `summary` (+ `findings`) is used in the CV.
+short = "Detecting manipulation is only half the job. We propose a model and typology to infer who is behind a campaign from its scale, elaborateness and disguise."
+status = "published"
+venue = "New Media & Society, 2026"
+summary = """
+Detecting coordinated manipulation is only half the job. The harder question is \
+who is behind it. We define coordinated social media manipulation, separate its \
+observable from its hidden characteristics, and present a model and typology that \
+link a campaign's scale, elaborateness and disguise to the resources, stakes and \
+strategies of the actors behind it.
+"""
+tags = ["attribution", "influence operations", "typology"]
+links = [{ label = "Read the paper", url = "https://doi.org/10.1177/14614448251350100" }]
+
+# ---------------------------------------------------------------------------
+# Experience
+# `academic` = short description for the academic CV
+# `industry` = impact bullets for the industry CV
+# ---------------------------------------------------------------------------
+
+[[experience]]
+org = "Weizenbaum Institute"
+location = "Berlin"
+role = "Research Associate"
+unit = "Research group “Dynamics of Digital Mobilization”"
+start = "2023-01"
+end = "present"
+industry = [
+  "Co-developed and evaluated coorsim, an open-source embedding-based tool for detecting coordinated posting (precision 0.76, recall 0.63 on Twitter's influence-operation benchmark data)",
+  "Detected 53 coordinated communities in 5.8M tweets around COP26/COP27 and identified 13 manipulative campaigns across five types through triangulation",
+  "Extend detection to TikTok with multilayer networks (video, text and link layers), each calibrated against its platform baseline",
+  "Assess whether coordinated communities amount to manipulation by aggregating weak indicators of deception, content, motive and orchestration",
+  "Characterize campaigns with validated LLM-based annotation; run multimodal pipelines on cloud/HPC infrastructure",
+  "Design cross-platform, multilingual data collection via APIs and scraping",
+  "Published 5 peer-reviewed articles and delivered 20+ talks at international conferences (ICA, AoIR, ECPR, MISDOOM)",
+  "Translate findings for non-specialist audiences: re:publica, SWR radio, podcasts and practitioner publications",
+]
+
+[[experience]]
+org = "Weizenbaum Institute"
+location = "Berlin"
+role = "Research Associate"
+unit = "Research unit “Method Lab”"
+start = "2025-12"
+end = "present"
+# TODO: replace with 1–2 concrete bullets on what you do in the Method Lab
+industry = [
+  "Support computational methods across the institute's research groups",
+]
+
+[[experience]]
+org = "Weizenbaum Institute"
+location = "Berlin"
+role = "Student Assistant"
+unit = "Research groups “Digitization and Transnational Public Spheres” and “Digital Citizenship”"
+start = "2020-10"
+end = "2023-01"
+industry = [
+  "Supported empirical research projects on digital public spheres and digital citizenship",
+]
+
+[[experience]]
+org = "Heinrich Böll Foundation"
+location = "Berlin"
+role = "Student Assistant"
+academic = "Working in undergraduate and graduate support for the Office of Student Affairs."
+start = "2020-07"
+end = "2021-12"
+audience = ["academic"]
+
+[[experience]]
+org = "Haifa Centre for German and European Studies"
+location = "Israel"
+role = "Academic Intern"
+academic = "Support of academic and administrative coordination and assistance in the research and teaching activities of the Institute."
+start = "2019-10"
+end = "2020-02"
+audience = ["academic"]
+
+[[experience]]
+org = "Friedrich Schiller University Jena"
+location = "Jena"
+role = "Student Assistant"
+academic = "Employment at the Institute of Communication Science. Support of the scientific work of the Institute."
+start = "2018-11"
+end = "2019-03"
+audience = ["academic"]
+
+# ---------------------------------------------------------------------------
+# Leadership & service: industry CV shows the bullets; academic CV lists it
+# under "Academic Community".
+# ---------------------------------------------------------------------------
+
+[[service]]
+text = "Doctoral Representative at the Weizenbaum Institute (May 2026 – Oct 2027): co-designed and implemented the institute-wide Doctoral Researcher Survey 2026; represent doctoral researchers on the institute's board"
+
+[[service]]
+text = "Member of the Working Groups on AI, Open Research, and Career Development at the Weizenbaum Institute"
+
+[[service]]
+text = "Reviewer for Information, Communication & Society, Communication Methods and Measures, and PLOS One"
+
+# ---------------------------------------------------------------------------
+# Education
+# ---------------------------------------------------------------------------
+
+[[education]]
+degree = "PhD"
+field = "Communication and Digitalization Research"
+institution = "Freie Universität Berlin & Weizenbaum Institute"
+start = "2024-07"
+end = "present"
+
+[[education]]
+degree = "M.A."
+field = "Communication Science"
+institution = "Freie Universität Berlin"
+start = "2020-10"
+end = "2023-01"
+
+[[education]]
+degree = "B.A."
+field = "Political Science and Economics"
+institution = "Friedrich-Alexander-Universität Erlangen-Nürnberg"
+start = "2018-10"
+end = "2020-09"
+
+[[education]]
+degree = "B.A."
+field = "Communication Science"
+institution = "Friedrich Schiller University Jena"
+start = "2015-10"
+end = "2019-03"
+
+# ---------------------------------------------------------------------------
+# Publications: status = published | accepted | submitted | wip
+# `featured = true` shows the entry on the home page and the industry CV.
+# ---------------------------------------------------------------------------
+
+[[publications]]
+status = "accepted"
+year = "accepted"
+authors = "Thiele, D., Milzner, M., Heft, A., & Pfetsch, B."
+title = "Coordinated Posting Behavior on Twitter During COP26 and COP27: Between Climate Advocacy and Manipulation"
+venue = "International Journal of Communication"
+featured = true
+
+[[publications]]
+status = "published"
+year = "2026"
+authors = "Milzner, M., Thiele, D., & Gong, B."
+title = "Just the tip of the iceberg? State of the art of coordinated social media manipulation research"
+venue = "Information, Communication & Society"
+details = "29(11), 3421–3440"
+doi = "10.1080/1369118X.2025.2596873"
+featured = true
+
+[[publications]]
+status = "published"
+year = "2026"
+authors = "Thiele, D., Milzner, M., Heft, A., Gong, B., & Pfetsch, B."
+title = "Attributing coordinated social media manipulation: A theoretical model and typology"
+venue = "New Media & Society"
+details = "28(8), 3759–3780"
+doi = "10.1177/14614448251350100"
+featured = true
+
+[[publications]]
+status = "published"
+year = "2024"
+authors = "Heft, A., Bühling, K., Zhang, X., Schindler, D., & Milzner, M."
+title = "Challenges of and approaches to data collection across platforms and time: Conspiracy-related digital traces as examples of political contention"
+venue = "Journal of Information Technology & Politics"
+details = "21(3), 323–339"
+doi = "10.1080/19331681.2023.2250779"
+
+[[publications]]
+status = "published"
+year = "2023"
+authors = "Gagrčin, E., & Milzner, M."
+title = "“Intervening Is a Good Thing but . . .”: The Role of Social Norms in Users’ Justifications of (Non-)Intervention Against Incivility"
+venue = "Social Media + Society"
+details = "9(3)"
+doi = "10.1177/20563051231186561"
+
+[[publications]]
+status = "submitted"
+year = "submitted"
+authors = "Heft, A., Hase, V., Mahrt, M., Geise, S., Niemann-Lenz, J., & Milzner, M."
+title = "Studying Digital Activism in the Age of Big Data: A Systematic Review of Online Protest Research"
+venue = "Information, Communication & Society"
+
+[[publications]]
+status = "wip"
+year = "in prep."
+authors = "Milzner, M."
+title = "The Role of Coordination in Post-Truth Spaces"
+
+[[publications]]
+status = "wip"
+year = "in prep."
+authors = "Milzner, M."
+title = "Coordinated and Manipulative Posting Behavior on TikTok. Multimodal Detection and Characterization Across the European Migration Debate"
+
+[[publications]]
+status = "wip"
+year = "in prep."
+authors = "Thiele, D., & Milzner, M."
+title = "Detecting Coordinated Posting Behavior on Social Media. Introducing and Evaluating the Embedding-Based Tool ‘coorsim’"
+
+[[publications]]
+status = "wip"
+year = "in prep."
+authors = "Lind, F., Milzner, M., Thiele, D., & Heft, A."
+title = "Bridging Languages and Platforms: Building a Valid Keyword-Based Dictionary for Comparative Research"
+venue = "planned: Convergence"
+
+# ---------------------------------------------------------------------------
+# Talks (academic CV only; industry CV shows a count)
+# role = presenting | co-author | chair
+# ---------------------------------------------------------------------------
+
+[[talks]]
+date = "2026-06"
+role = "presenting"
+title = "Bridging Languages and Platforms: Building a Keyword-Based Dictionary for Comparative Research on Contentious Issues"
+event = "76th Annual ICA Conference, Cape Town, South Africa"
+with = "Fabienne Lind, Daniel Thiele, Annett Heft"
+
+[[talks]]
+date = "2026-06"
+role = "presenting"
+title = "Detecting coordinated posting behavior on social media. Introducing and evaluating the embedding-based tool ‘coorsim’"
+event = "76th Annual ICA Conference, Cape Town, South Africa"
+with = "Daniel Thiele"
+
+[[talks]]
+date = "2026-06"
+role = "chair"
+title = "Digital Ecosystems and Echo Chambers"
+event = "76th Annual ICA Conference, Cape Town, South Africa"
+
+[[talks]]
+date = "2026-06"
+role = "co-author"
+title = "Studying Digital Activism in the Age of Big Data: A Systematic Review of Online Protest Research"
+event = "76th Annual ICA Conference, Cape Town, South Africa"
+with = "Annett Heft, Valerie Hase, Merja Mahrt, Stephanie Geise, Julia Niemann"
+
+[[talks]]
+date = "2026-04"
+role = "co-author"
+title = "Beyond Classification. Validating LLM-Generated Descriptions of Social Media User Communities"
+event = "8th Annual Conference on Computational Text Analysis, Birmingham, UK"
+with = "Daniel Thiele"
+
+[[talks]]
+date = "2025-06"
+role = "co-author"
+title = "Manipulating climate change debates? Coordinated behavior on Twitter during COP 26 and 27"
+event = "75th Annual ICA Conference, Denver, USA"
+with = "Daniel Thiele, Annett Heft, Barbara Pfetsch"
+
+[[talks]]
+date = "2025-06"
+role = "presenting"
+title = "Coordinated Social Media Manipulation: State of the Art"
+event = "75th Annual ICA Conference, Denver, USA"
+with = "Daniel Thiele, Baoning Gong"
+
+[[talks]]
+date = "2025-04"
+role = "presenting"
+title = "Bridging Languages and Platforms: Building a Keyword-Based Dictionary for Comparative Research on Contentious Issues"
+event = "7th International Conference on the Quantitative and Computational Analysis of Text-, Image and Video-as-Data, Vienna, Austria"
+with = "Daniel Thiele, Fabienne Lind, Annett Heft"
+
+[[talks]]
+date = "2025-03"
+role = "chair"
+title = "Verschwörungserzählungen und Bedrohungswahrnehmungen"
+event = "70th Annual Conference of the DGPuK, Berlin, Germany"
+
+[[talks]]
+date = "2024-11"
+role = "co-author"
+title = "Attributing coordinated social media manipulation. A theoretical model and a typology"
+event = "Workshop “Contextualizing Misinformation Research”, Weizenbaum Institute, Berlin"
+with = "Daniel Thiele, Annett Heft, Baoning Gong, Barbara Pfetsch"
+
+[[talks]]
+date = "2024-10"
+role = "co-author"
+title = "Suspiciously similar. An embedding approach to capturing multimodal coordinated behavior"
+event = "Coordinated Sharing Behavior Detection Conference, University of Sheffield, UK"
+with = "Daniel Thiele"
+
+[[talks]]
+date = "2024-10"
+role = "co-author"
+title = "Manipulating climate change debates? Coordinated behavior on Twitter during COP 26 and 27"
+event = "Workshop “Generative AI, Digital Publics, and Data Access”, Weizenbaum Institute, Berlin"
+with = "Daniel Thiele, Annett Heft, Barbara Pfetsch"
+
+[[talks]]
+date = "2024-09"
+role = "presenting"
+title = "Coordinated Social Media Manipulation: State of the Art"
+event = "MISDOOM 2024, Münster, Germany"
+with = "Daniel Thiele, Baoning Gong"
+
+[[talks]]
+date = "2024-06"
+role = "co-author"
+title = "50 Shades of Astroturf and How to Choose Them: A Theoretical Model and Review of Coordinated Social Media Manipulation"
+event = "74th Annual ICA Conference, Gold Coast, Australia"
+with = "Daniel Thiele, Annett Heft, Baoning Gong, Barbara Pfetsch"
+
+[[talks]]
+date = "2024-06"
+role = "co-author"
+title = "Twiplomacy and the War: Russia’s strategic narratives on Twitter during the full-scale invasion of Ukraine"
+event = "74th Annual ICA Conference, Gold Coast, Australia"
+with = "Anna Litvinenko"
+
+[[talks]]
+date = "2024-01"
+role = "presenting"
+title = "Twiplomacy and the War: Russia’s Strategic Narratives on Twitter During the Full-scale Invasion of Ukraine"
+event = "Democracy in Flux, Indiana University & Freie Universität Berlin (online)"
+with = "Anna Litvinenko"
+
+[[talks]]
+date = "2023-10"
+role = "presenting"
+title = "Twiplomacy and the War: Untangling networked practices of Russian diplomats during the full-scale invasion of Ukraine"
+event = "AoIR 2023, Philadelphia, USA"
+with = "Anna Litvinenko"
+
+[[talks]]
+date = "2023-09"
+role = "presenting"
+title = "Beyond Left and Right: A Content-based Categorization of German Alternative News Media"
+event = "ECREA Political Communication Conference, Berlin, Germany"
+with = "Vivien Benert"
+
+[[talks]]
+date = "2023-09"
+role = "co-author"
+title = "The curse of dimensionality of comparative data collection across platforms and time: Challenges and approaches"
+event = "ECPR General Conference, Prague, Czech Republic"
+with = "Annett Heft, Kilian Bühling, Xixuan Zhang, Dominik Schindler"
+
+[[talks]]
+date = "2023-09"
+role = "co-author"
+title = "Coordinated (in)authentic behavior online: A systematic review and typology"
+event = "ECPR General Conference, Prague, Czech Republic"
+with = "Daniel Thiele, Annett Heft, Baoning Gong, Barbara Pfetsch"
+
+[[talks]]
+date = "2023-05"
+role = "co-author"
+title = "Challenges and approaches for collecting conspiracy-related online communication across platforms"
+event = "73rd Annual ICA Conference, Toronto, Canada"
+with = "Annett Heft, Kilian Bühling, Xixuan Zhang, Dominik Schindler"
+
+[[talks]]
+date = "2022-10"
+role = "co-author"
+title = "If “Everyone Is Responsible”, Why Won’t Everyone Intervene? The Role of Injunctive and Descriptive Norms in User Intervention against Incivility Online"
+event = "9th European Communication Conference (ECREA), Aarhus, Denmark"
+with = "Emilija Gagrčin"
+
+# ---------------------------------------------------------------------------
+# Public engagement / transfer
+# ---------------------------------------------------------------------------
+
+[[transfer]]
+date = "2026-03"
+title = "Die Logiken sozialer Medien und extrem rechter Mobilisierung"
+kind = "Article in RECHTS.GESCHEHEN (Vol. 13, 43–44), with Annett Heft"
+
+[[transfer]]
+date = "2026-03"
+title = "#aBitOfCCS on Coordinated Disinformation in the Age of AI"
+kind = "Podcast guest, “What is it about computational communication science?”, with Daniel Thiele"
+
+[[transfer]]
+date = "2025-11"
+title = "Zwischen realer Gefahr und moralischer Panik. Ein differenzierender Blick auf die Forschung zu Desinformation"
+kind = "MATR blog post, with Josephine B. Schmitt"
+
+[[transfer]]
+date = "2025-10"
+title = "Fakt oder Fake – Wie wir Desinformation erkennen können"
+kind = "Radio/podcast guest, SWR Das Wissen"
+
+[[transfer]]
+date = "2025-05"
+title = "(Des)Informier Dich! Fakten statt Mythen, Forschung statt Bauchgefühl"
+kind = "Talk at re:publica, with Josephine B. Schmitt and Andreas Jungherr"
+
+# ---------------------------------------------------------------------------
+# Teaching & training
+# ---------------------------------------------------------------------------
+
+[[teaching]]
+date = "Winter 2025/26"
+title = "Disinformation, Bots & Co: Dynamics of Digital Information Disorders"
+details = "Seminar (S 28563-W25), Institute for Media and Communication Studies, Freie Universität Berlin"
+
+[[training]]
+date = "2024-10"
+title = "AoIR Doctoral Colloquium (accepted participant)"
+details = "University of Sheffield, UK"
+
+[[training]]
+date = "2024-09"
+title = "GESIS Fall Seminar in CSS: Automated Image and Video Data Analysis with Python"
+details = "Online"
+
+[[training]]
+date = "2023-06"
+title = "Summer Institute in Computational Social Science (SICSS, accepted participant)"
+details = "University of Edinburgh, UK"

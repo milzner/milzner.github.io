@@ -1,0 +1,53 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build site (validates data/cv.toml)
+        run: python build.py
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Publishers (Sage, Taylor & Francis) answer bots with 403/429 although the links work
+          # for people; accept those, but still fail on real dead links (404 etc.).
+          args: --no-progress --root-dir "${{ github.workspace }}/_site" --exclude-mail --max-retries 2 --accept "200..=299,403,429" "_site/**/*.html"
+          fail: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
