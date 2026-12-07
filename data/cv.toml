@@ -17,8 +17,7 @@ photo_alt = "Portrait of Miriam Milzner"
 headline_home = "PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
 
 intro = [
-  "Not every coordinated campaign is manipulation, and not every manipulation does harm. Telling them apart is what I do.",
-  "I detect coordinated behavior at scale with multilayer networks and text-as-data methods, then assess it with validated LLM annotation and close reading. Patterns are easy to find; judging what they mean takes careful, transparent interpretation.",
+  "I detect coordinated (inauthentic) behavior and manipulation online at scale with multilayer networks and text-as-data methods, then assess it with validated LLM annotation and close reading. Patterns are easy to find; judging what they mean takes careful, transparent interpretation.",
   "I share code and data openly and build reproducible pipelines, because research on public communication should itself be accountable.",
 ]
 
