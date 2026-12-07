@@ -7,8 +7,6 @@ Standard library only (Python >= 3.11). Output goes to _site/.
     python3 build.py --serve    # build incl. draft reports and preview on http://localhost:8000
 """
 
-from __future__ import annotations
-
 import json
 import shutil
 import sys
@@ -73,8 +71,6 @@ def for_audience(entries: list[dict], audience: str) -> list[dict]:
 
 def month(value: str) -> str:
     if value == "present":
-        return "present"
-    if not _is_month(value):
         return value
     y, m = value.split("-")
     return f"{MONTHS[int(m) - 1]} {y}"
@@ -91,6 +87,10 @@ def e(text: str) -> str:
 
 def authors(text: str) -> str:
     return e(text).replace("Milzner, M.", "<strong>Milzner, M.</strong>")
+
+
+def bullets(items: list[str]) -> str:
+    return '<ul class="bullets">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
 
 
 # --------------------------------------------------------------------------
@@ -168,7 +168,7 @@ def experience(entries: list[dict], audience: str) -> str:
     for x in entries:
         unit = f'<p class="muted">{e(x["unit"])}</p>' if x.get("unit") else ""
         if audience == "industry":
-            body = '<ul class="bullets">' + "".join(f"<li>{e(b)}</li>" for b in x["industry"]) + "</ul>"
+            body = bullets(x["industry"])
         else:
             body = f'<p>{e(x["academic"])}</p>' if x.get("academic") else ""
         rows.append(
@@ -390,7 +390,6 @@ def reports_index(reports: list[dict], profile: dict) -> str:
 
 
 def report_page(r: dict, profile: dict) -> str:
-    bullets = lambda items: '<ul class="bullets">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
     findings = "".join(
         f'<div class="finding"><div class="entry-head"><h3>{e(f["title"])}</h3>{confidence_badge(f["confidence"])}</div>'
         f'<p>{e(f["text"])}</p><p class="evidence"><strong>Evidence:</strong> {e(f["evidence"])}</p></div>'
@@ -469,6 +468,7 @@ def home(cv: dict, reports: list[dict]) -> str:
 {section("Highlights", project_cards(for_audience(cv["projects"], "industry")), "work")}
 {section("Reports", report_cards(reports), "reports") if reports else ""}
 """
+    job = cv["experience"][0]  # current position
     jsonld = {
         "@context": "https://schema.org",
         "@type": "Person",
@@ -476,8 +476,8 @@ def home(cv: dict, reports: list[dict]) -> str:
         "url": SITE_URL,
         "image": f"{SITE_URL}{p['photo']}" if p.get("photo") else None,
         "email": f"mailto:{p['email']}",
-        "jobTitle": "Research Associate",
-        "worksFor": {"@type": "Organization", "name": "Weizenbaum Institute"},
+        "jobTitle": job["role"],
+        "worksFor": {"@type": "Organization", "name": job["org"]},
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": x["institution"]} for x in cv["education"]],
         "sameAs": [l["url"] for l in p.get("links", [])],
     }
@@ -486,7 +486,7 @@ def home(cv: dict, reports: list[dict]) -> str:
 
 
 def cv_industry(cv: dict) -> str:
-    p, a = cv["profile"], "industry"
+    a = "industry"
     pubs = cv["publications"]
     n_peer = sum(1 for x in pubs if x["status"] in {"published", "accepted"})
     n_talks = len(cv["talks"])
@@ -496,14 +496,14 @@ def cv_industry(cv: dict) -> str:
 {section("Skills", skills(cv["skills"], cv["languages"]))}
 {section("Experience", experience(for_audience(cv["experience"], a), a))}
 {section("Highlights", project_list(for_audience(cv["projects"], a)))}
-{section("Leadership & service", '<ul class="bullets">' + "".join(f"<li>{e(s['text'])}</li>" for s in cv["service"]) + "</ul>")}
+{section("Leadership & service", bullets([s["text"] for s in cv["service"]]))}
 {section("Education", education(cv["education"]))}
 {section("Selected publications", f'<p class="muted">{n_peer} peer-reviewed articles · {n_talks} conference talks · <a href="#academic">full list in the academic CV</a></p>' + publications(featured))}
 {section("Public engagement", f'<ul class="bullets">{engagement}</ul>')}"""
 
 
 def cv_academic(cv: dict) -> str:
-    p, a = cv["profile"], "academic"
+    a = "academic"
     pubs = cv["publications"]
     published = [x for x in pubs if x["status"] in {"published", "accepted"}]
     progress = [x for x in pubs if x["status"] in {"submitted", "wip"}]
@@ -521,7 +521,7 @@ def cv_academic(cv: dict) -> str:
 {section("Transfer", dated_list(cv["transfer"], "kind"))}
 {section("Teaching", teaching)}
 {section("Training", dated_list(cv["training"], "details"))}
-{section("Academic community", '<ul class="bullets">' + "".join(f"<li>{e(s['text'])}</li>" for s in cv["service"]) + "</ul>")}
+{section("Academic community", bullets([s["text"] for s in cv["service"]]))}
 {section("Skills", skills(cv["skills"], cv["languages"]))}"""
 
 
@@ -543,17 +543,6 @@ def cv_page(cv: dict) -> str:
                 body=body, profile=p)
 
 
-def redirect(target: str) -> str:
-    """A tiny page that forwards an old URL to its new place."""
-    url = f"{SITE_URL}{target}"
-    return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="{url}">
-<meta http-equiv="refresh" content="0; url={target}"></head>
-<body><p>This page has moved to <a href="{target}">{url}</a>.</p></body></html>
-"""
-
-
 # --------------------------------------------------------------------------
 # Build
 # --------------------------------------------------------------------------
@@ -561,7 +550,7 @@ def redirect(target: str) -> str:
 def build(include_drafts: bool = False) -> None:
     cv = tomllib.loads(DATA.read_text(encoding="utf-8"))
     validate(cv)
-    # Talks and transfer newest first, regardless of order in the data file.
+    # Talks, transfer and training newest first, regardless of order in the data file.
     for key in ("talks", "transfer", "training"):
         cv[key].sort(key=lambda x: x["date"], reverse=True)
 
@@ -577,8 +566,6 @@ def build(include_drafts: bool = False) -> None:
         "cv/index.html": cv_page(cv),
         "contact/index.html": contact(cv["profile"]),
     }
-    # Old URLs that forward to their new place (not listed in the sitemap).
-    redirects = {"cv/academic/index.html": redirect("/cv/#academic")}
     for r in published:
         pages[f"reports/{r['slug']}/index.html"] = report_page(r, cv["profile"])
     # The overview lists published reports; local previews also show drafts (marked "Draft").
@@ -589,7 +576,7 @@ def build(include_drafts: bool = False) -> None:
         for r in reports if r.get("draft") and include_drafts
     }
 
-    for rel, html in {**pages, **drafts, **redirects}.items():
+    for rel, html in {**pages, **drafts}.items():
         target = OUT / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
@@ -617,7 +604,7 @@ def serve() -> None:
 
 if __name__ == "__main__":
     try:
-        build(include_drafts="--serve" in sys.argv or "--drafts" in sys.argv)
+        build(include_drafts="--serve" in sys.argv)
     except DataError as err:
         sys.exit(str(err))
     if "--serve" in sys.argv:
