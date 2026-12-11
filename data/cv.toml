@@ -14,15 +14,13 @@ email = "miriam.milzner@gmail.com"
 # photo = "/img/portrait.jpg"
 # photo_alt = "Portrait of Miriam Milzner"
 
-# Short headline: academic CV and search/preview description.
-headline = "PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
-# Headline of the industry CV.
-headline_industry = "Data scientist detecting coordinated manipulation and influence operations across platforms, from large-scale network detection to evidence-based assessment"
+# Short headline: both CVs and the search/preview description.
+headline = "PhD candidate and research associate studying information integrity and online harms across platforms with computational methods"
 
 # Home page intro, in first person.
 
 intro = [
-  "I am a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute, studying coordination, manipulation and harm in digital public communication.",
+  "I am a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute. I study information integrity and online harms: how information is spread, amplified and distorted across platforms, and when that causes harm.",
   "In my current projects, I detect coordinated (inauthentic) behavior and manipulation online at scale with multiplex networks and text-as-data methods, and assess what I find with validated LLM annotation and close reading. Finding patterns is only the first step; judging what they mean takes careful, transparent interpretation. Trained as a communication scientist and in computational methods, I bring both together.",
   "Open science guides how I work: I share code and data openly, build reproducible pipelines and develop open-source tools. At the Weizenbaum Institute, I am active in the working groups on AI and Open Research, where I help strengthen these practices across the institute and keep learning myself.",
 ]
