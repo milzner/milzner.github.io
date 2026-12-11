@@ -194,7 +194,7 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
 }
 .home .intro .actions { margin: auto 0 0; padding-top: var(--s5); }
 .home .button { font-size: var(--fs-md); padding: var(--s1) var(--s4); }
-.home-image { align-self: start; }
+.home-image { align-self: center; }
 .home-image { width: 100%; height: auto; display: block; }
 
 

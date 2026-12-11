@@ -19,8 +19,8 @@ headline_home = "PhD candidate and computational social scientist studying coord
 
 intro = [
   "I am a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute, studying coordination, manipulation and harm in digital public communication.",
-  "I detect coordinated (inauthentic) behavior and manipulation online at scale with multiplex networks and text-as-data methods, and assess what I find with validated LLM annotation and close reading. Finding patterns is only the first step; judging what they mean takes careful, transparent interpretation. Trained as a communication scientist and in computational methods, I bring both together.",
-  "Open science guides how I work: I share code and data openly, build reproducible pipelines and develop open-source tools such as coorsim, because research on public communication should itself be accountable.",
+  "In my current projects, I detect coordinated (inauthentic) behavior and manipulation online at scale with multiplex networks and text-as-data methods, and assess what I find with validated LLM annotation and close reading. Finding patterns is only the first step; judging what they mean takes careful, transparent interpretation. Trained as a communication scientist and in computational methods, I bring both together.",
+  "Open science guides how I work: I share code and data openly, build reproducible pipelines and develop open-source tools. At the Weizenbaum Institute, I am active in the working groups on AI and Open Research, where I help strengthen these practices across the institute and keep learning myself.",
 ]
 
 [[profile.links]]
