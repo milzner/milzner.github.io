@@ -98,7 +98,7 @@ group = "Open science"
 audience = ["academic"]
 items = [
   "Reproducible research pipelines",
-  "Open-source software development (coorsim)",
+  "Open-source tool development",
   "Git/GitHub",
   "Quarto",
   "Agentic coding (Claude Code)",
@@ -158,7 +158,7 @@ role = "Research Associate"
 unit = "Research group “Dynamics of Digital Mobilization”"
 start = "2023-01"
 end = "present"
-academic = "Research on coordinated manipulation in digital public communication: detecting and characterizing coordinated campaigns across platforms with multiplex networks, natural language processing and validated LLM annotation; co-development of the open-source tool coorsim; PhD project on multimodal coordination in the TikTok migration debate."
+academic = "Research on coordinated manipulation in digital public communication: detecting and characterizing coordinated campaigns across platforms with multiplex networks, natural language processing and validated LLM annotation; PhD project on multimodal coordination in the TikTok migration debate."
 industry = [
   "Drive 10 research projects end to end (3 as lead, 7 as co-author) in international, cross-institutional teams, from scoping to delivery; 20+ talks at international conferences (e.g., ICA and AoIR)",
   "Design and run scalable data pipelines with Git/GitHub-based workflows: cross-platform, multilingual data collection via APIs and scraping, and multimodal analysis on cloud/HPC infrastructure",
