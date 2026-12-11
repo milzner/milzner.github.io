@@ -43,7 +43,7 @@ url = "https://github.com/milzner"
 # url = "https://orcid.org/..."
 
 # ---------------------------------------------------------------------------
-# Skills: industry CV shows them near the top; academic CV at the end.
+# Skills: industry CV after experience and highlights; academic CV at the end.
 # ---------------------------------------------------------------------------
 
 [[skills]]
@@ -97,22 +97,20 @@ name = "French"
 level = "A2"
 
 # ---------------------------------------------------------------------------
-# Projects: shown in the industry CV.
+# Projects: shown in the industry CV under “Selected projects & findings” (2–3 lines each).
 # status: published | accepted | ongoing
 # Only show results that are already public (talks, published papers).
 # ---------------------------------------------------------------------------
 
 [[projects]]
-title = "Multimodal campaigns in the TikTok migration debate"
+title = "Coordinated campaigns in the TikTok migration debate"
 status = "ongoing"
-venue = "PhD project"
+venue = "PhD project, single-authored"
 summary = """
 On TikTok, imitation is how people participate, so similarity alone proves little. \
-I build multilayer coordination networks, with one layer each for video, text and \
-links based on coorsim's embedding similarity, and calibrate every layer against \
-its own platform baseline. Community detection then surfaces coordinated \
-communities, which I assess by summing weak indicators of deception, content, \
-motive and orchestration.
+I build multilayer coordination networks (video, text, links), calibrate each layer \
+against its platform baseline, and assess detected communities by weak indicators \
+of deception, content, motive and orchestration.
 """
 
 [[projects]]
@@ -120,16 +118,11 @@ title = "Climate advocacy or manipulation? Coordination during COP26 & COP27"
 status = "accepted"
 venue = "International Journal of Communication"
 summary = """
-We searched 5.8 million tweets from the UN climate summits COP26 and COP27 for \
-networks of accounts posting semantically similar messages within minutes. \
-Combining coorsim with network analysis, validated LLM summaries and qualitative \
-triangulation, we detected 53 coordinated communities and identified 13 as manipulative.
-"""
-findings = """
-Manipulation came in five types, from coordinated repliers and fake government \
-supporters to amplified grassroots, fake news networks and crypto spam. Coordinated \
-climate denial was rare: most campaigns hijacked the summits' attention for other \
-political causes. Coordination, manipulation and harm do not necessarily coincide.
+In 5.8 million tweets, we detected 53 coordinated communities and identified 13 as \
+manipulative, combining coorsim (precision 0.76, recall 0.63 on Twitter's \
+influence-operation data), network analysis, validated LLM summaries and qualitative \
+triangulation. Coordinated climate denial was rare: most campaigns hijacked the \
+summits' attention for other causes.
 """
 links = [{ label = "coorsim on GitHub", url = "https://github.com/thieled/coorsim" }]
 # TODO once public: { label = "Code & data", url = "https://doi.org/10.7910/DVN/S0BIJD" }
@@ -139,11 +132,10 @@ title = "Who is behind a campaign? Attributing coordinated manipulation"
 status = "published"
 venue = "New Media & Society, 2026"
 summary = """
-Detecting coordinated manipulation is only half the job. The harder question is \
-who is behind it. We define coordinated social media manipulation, separate its \
-observable from its hidden characteristics, and present a model and typology that \
-link a campaign's scale, elaborateness and disguise to the resources, stakes and \
-strategies of the actors behind it.
+Detection is only half the job; the harder question is who is behind a campaign. \
+We developed a model and typology that link a campaign's observable scale, \
+elaborateness and disguise to the resources, stakes and strategies of the actors \
+behind it.
 """
 links = [{ label = "Read the paper", url = "https://doi.org/10.1177/14614448251350100" }]
 
@@ -164,8 +156,8 @@ industry = [
   "Drive 10 research projects end to end, from scoping and data collection to analysis and delivery: 3 as lead, 7 as co-author",
   "Design and run scalable data pipelines: cross-platform, multilingual data collection via APIs and scraping, and multimodal analysis on cloud/HPC infrastructure",
   "Collaborate in international, cross-institutional teams with Git/GitHub-based workflows, delivering 5 peer-reviewed articles (5 more submitted or in preparation) and 20+ talks at international conferences (ICA, AoIR, ECPR, MISDOOM)",
-  "Communicate findings to non-specialist stakeholders and the public: re:publica, SWR radio, podcasts and practitioner publications",
-  "Contribute to progress reporting for the institute's public funder, the Federal Ministry of Research, Technology and Space (BMFTR, formerly BMBF), turning research progress into funder-facing deliverables",
+  "Communicate findings to non-specialist stakeholders and the public, including a talk at re:publica and a guest appearance on SWR Das Wissen, plus podcasts and practitioner publications",
+  "Contribute to progress reporting for the institute's public funder, the Federal Ministry of Research, Technology and Space (BMFTR, formerly BMBF)",
 ]
 
 [[experience]]
@@ -178,7 +170,7 @@ end = "present"
 industry = [
   "Serve as the go-to internal consultant on research methods for ~100 researchers, advising stakeholders across all research groups on analytical approaches",
   "Run the institute's methods enablement program: assessed training needs and built a curriculum of ~5 workshops a year (~20 participants each), planned and delivered end to end, including sessions with internationally renowned experts",
-  "Built and maintain a self-service knowledge base (R bookdown website) that lets researchers upskill independently: hundreds of curated resources across 6 methods, from automated content analysis to ethnography and survey research",
+  "Built and maintain a self-service knowledge base (R bookdown website): hundreds of curated resources across 6 methods, from automated content analysis to ethnography and survey research",
 ]
 
 [[experience]]
@@ -188,9 +180,17 @@ role = "Student Assistant"
 unit = "Research groups “Digitization and Transnational Public Spheres” and “Digital Citizenship”"
 start = "2020-10"
 end = "2023-01"
-industry = [
-  "Supported empirical research projects on digital public spheres and digital citizenship",
-]
+audience = ["academic"]
+
+# Industry CV: all student jobs and the internship in one entry.
+[[experience]]
+role = "Student Assistant & Academic Intern"
+org = "Research institutes, university and political foundation"
+unit = "Weizenbaum Institute, Berlin · Heinrich Böll Foundation, Berlin · Haifa Centre for German and European Studies, Israel · Friedrich Schiller University Jena"
+start = "2018-11"
+end = "2023-01"
+industry = []
+audience = ["industry"]
 
 [[experience]]
 org = "Heinrich Böll Foundation"
@@ -225,13 +225,14 @@ audience = ["academic"]
 # ---------------------------------------------------------------------------
 
 [[service]]
-text = "Doctoral Representative at the Weizenbaum Institute (May 2026 – Oct 2027): co-designed and implemented the institute-wide Doctoral Researcher Survey 2026; represent doctoral researchers on the institute's board"
+text = "Doctoral Representative (May 2026 – Oct 2027): co-designed and ran the institute-wide Doctoral Researcher Survey 2026 and defended its findings before the institute's board; work with the board on behalf of all doctoral researchers"
 
 [[service]]
-text = "Member of the Working Groups on AI, Open Research, and Career Development at the Weizenbaum Institute"
+text = "Peer reviewer for Q1 journals (Information, Communication & Society; Communication Methods and Measures; PLOS One), assuring methodological rigor before publication"
 
 [[service]]
-text = "Reviewer for Information, Communication & Society, Communication Methods and Measures, and PLOS One"
+text = "Member of the institute's working groups on AI, Open Research and Career Development"
+audience = ["academic"]
 
 # ---------------------------------------------------------------------------
 # Education
@@ -257,6 +258,7 @@ field = "Political Science and Economics"
 institution = "Friedrich-Alexander-Universität Erlangen-Nürnberg"
 start = "2018-10"
 end = "2020-09"
+audience = ["academic"]
 
 [[education]]
 degree = "B.A."
@@ -264,10 +266,19 @@ field = "Communication Science"
 institution = "Friedrich Schiller University Jena"
 start = "2015-10"
 end = "2019-03"
+audience = ["academic"]
+
+# Industry CV: both bachelor's degrees in one entry.
+[[education]]
+degree = "B.A."
+field = "Communication Science; Political Science and Economics"
+institution = "Friedrich Schiller University Jena · Friedrich-Alexander-Universität Erlangen-Nürnberg"
+start = "2015-10"
+end = "2020-09"
+audience = ["industry"]
 
 # ---------------------------------------------------------------------------
 # Publications: status = published | accepted | submitted | wip
-# `featured = true` shows the entry under Selected publications in the industry CV.
 # ---------------------------------------------------------------------------
 
 [[publications]]
@@ -276,7 +287,6 @@ year = "accepted"
 authors = "Thiele, D., Milzner, M., Heft, A., & Pfetsch, B."
 title = "Coordinated Posting Behavior on Twitter During COP26 and COP27: Between Climate Advocacy and Manipulation"
 venue = "International Journal of Communication"
-featured = true
 
 [[publications]]
 status = "published"
@@ -286,7 +296,6 @@ title = "Just the tip of the iceberg? State of the art of coordinated social med
 venue = "Information, Communication & Society"
 details = "29(11), 3421–3440"
 doi = "10.1080/1369118X.2025.2596873"
-featured = true
 
 [[publications]]
 status = "published"
@@ -296,7 +305,6 @@ title = "Attributing coordinated social media manipulation: A theoretical model 
 venue = "New Media & Society"
 details = "28(8), 3759–3780"
 doi = "10.1177/14614448251350100"
-featured = true
 
 [[publications]]
 status = "published"

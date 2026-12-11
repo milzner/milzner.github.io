@@ -271,6 +271,7 @@ ul.refs { list-style: none; padding-left: 0; }
 .work { border: 1px solid var(--line); padding: var(--s5); }
 .work-meta { font-size: var(--fs-xs); color: var(--muted); margin-bottom: var(--s3); }
 .work h3 { margin-bottom: var(--s2); }
+.works + .more { margin-top: var(--s4); }
 
 /* =========================================================================
    CV
@@ -361,7 +362,7 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
    Print: the CV pages double as the PDF
    ========================================================================= */
 @media print {
-  @page { size: A4; margin: 16mm 16mm 18mm; }
+  @page { size: A4; margin: 14mm 14mm 15mm; }
   :root {
     --bg: #fff; --text: #000; --muted: #444; --line: #bbb; --rule: #000; --soft: #eee;
     --fs-xs: 8pt; --fs-sm: 9pt; --fs-md: 9.5pt; --fs-xl: 20pt;
@@ -379,10 +380,16 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .refs li, .dated li, .work, .bullets li { break-inside: avoid; }
   .entry h3, .entry .muted { break-after: avoid; }
   .date, .skills dt { white-space: normal; }
-  .entry { padding-block: var(--s3); grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s1) var(--s4); }
+  .entry { padding-block: var(--s2); grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s1) var(--s4); }
   .dated li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s4); }
   .skills { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2) var(--s4); }
   .refs li, .dated li { margin-bottom: var(--s2); }
+  .works { gap: var(--s4); }
+  .bullets { padding-left: 1.3em; }
+  .bullets li { margin-bottom: var(--s1); }
+  .work { border: 0; border-top: 1px solid var(--line); padding: var(--s4) 0 0; }
+  .work:first-child { border-top: 0; padding-top: 0; }
+  .work-meta { margin-bottom: var(--s1); }
   .work { padding: var(--s3); }
   a { text-decoration: none; }
 }

@@ -59,8 +59,8 @@ def validate(cv: dict) -> None:
             errors.append(f"projects[{i}]: invalid status {proj.get('status')!r}")
     for i, exp in enumerate(cv.get("experience", [])):
         aud = exp.get("audience", AUDIENCES)
-        if "industry" in aud and not exp.get("industry"):
-            errors.append(f"experience[{i}] ({exp['org']}): shown in industry CV but has no `industry` bullets")
+        if "industry" in aud and "industry" not in exp:
+            errors.append(f"experience[{i}] ({exp['org']}): shown in industry CV but has no `industry` key")
     if errors:
         raise DataError("Invalid data/cv.toml:\n  " + "\n  ".join(errors))
 
@@ -187,10 +187,11 @@ def experience(entries: list[dict], audience: str) -> str:
     for x in entries:
         unit = f'<p class="muted">{e(x["unit"])}</p>' if x.get("unit") else ""
         if audience == "industry":
-            body = bullets(x["industry"])
+            body = bullets(x["industry"]) if x["industry"] else ""  # `industry = []`: title only
         else:
             body = f'<p>{e(x["academic"])}</p>' if x.get("academic") else ""
-        rows.append(entry(span(x), f'{e(x["role"])} · {e(x["org"])}, {e(x["location"])}', unit + body))
+        place = f', {e(x["location"])}' if x.get("location") else ""
+        rows.append(entry(span(x), f'{e(x["role"])} · {e(x["org"])}{place}', unit + body))
     return "".join(rows)
 
 
@@ -495,16 +496,14 @@ def cv_industry(cv: dict) -> str:
     pubs = cv["publications"]
     n_peer = sum(1 for x in pubs if x["status"] in {"published", "accepted"})
     n_talks = len(cv["talks"])
-    featured = [x for x in pubs if x.get("featured")]
-    engagement = "".join(f"<li>{e(x['title'])}: <span class='muted'>{e(x['kind'])}</span></li>" for x in cv["transfer"])
+    more = (f'<p class="muted more">{n_peer} peer-reviewed articles · {n_talks} conference talks · '
+            '<a href="#academic">full list in the academic CV</a></p>')
     return f"""
-{section("Skills", skills(cv["skills"], cv["languages"]))}
 {section("Experience", experience(for_audience(cv["experience"], a), a))}
-{section("Highlights", project_list(for_audience(cv["projects"], a)))}
-{section("Leadership & service", bullets([s["text"] for s in cv["service"]]))}
-{section("Education", education(cv["education"]))}
-{section("Selected publications", f'<p class="muted">{n_peer} peer-reviewed articles · {n_talks} conference talks · <a href="#academic">full list in the academic CV</a></p>' + publications(featured))}
-{section("Public engagement", f'<ul class="bullets">{engagement}</ul>')}"""
+{section("Selected projects & findings", project_list(for_audience(cv["projects"], a)) + more)}
+{section("Skills", skills(cv["skills"], cv["languages"]))}
+{section("Education", education(for_audience(cv["education"], a)))}
+{section("Leadership & service", bullets([s["text"] for s in for_audience(cv["service"], a)]))}"""
 
 
 def cv_academic(cv: dict) -> str:
@@ -517,7 +516,7 @@ def cv_academic(cv: dict) -> str:
         entry(e(t["date"]), e(t["title"]), f'<p class="muted">{e(t["details"])}</p>') for t in cv["teaching"]
     )
     return f"""
-{section("Education", education(cv["education"]))}
+{section("Education", education(for_audience(cv["education"], a)))}
 {section("Experience", experience(exp, a))}
 {section("Publications", publications(published, numbered=True), "publications")}
 {section("Work in progress", publications(progress, numbered=True))}
@@ -525,7 +524,7 @@ def cv_academic(cv: dict) -> str:
 {section("Transfer", dated_list(cv["transfer"], "kind"))}
 {section("Teaching", teaching)}
 {section("Training", dated_list(cv["training"], "details"))}
-{section("Academic community", bullets([s["text"] for s in cv["service"]]))}
+{section("Academic community", bullets([s["text"] for s in for_audience(cv["service"], a)]))}
 {section("Skills", skills(cv["skills"], cv["languages"]))}"""
 
 
