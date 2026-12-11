@@ -164,16 +164,15 @@ def project_list(projects: list[dict]) -> str:
 
 
 def publication(pub: dict) -> str:
-    venue = f' <em>{e(pub["venue"])}</em>' if pub.get("venue") else ""
+    """APA-style entry: authors (year). Title. Venue, details. DOI (missing parts are left out)."""
     details = f', {e(pub["details"])}' if pub.get("details") else ""
-    doi = (
-        f' <a href="https://doi.org/{escape(pub["doi"])}">doi:{escape(pub["doi"])}</a>'
-        if pub.get("doi") else ""
-    )
-    return (
-        f'<li>{authors(pub["authors"])} ({e(pub["year"])}). '
-        f'{e(pub["title"])}.{venue}{details}.{doi}</li>'
-    )
+    parts = [
+        f'{authors(pub["authors"])} ({e(pub["year"])}).',
+        f'{e(pub["title"])}.',
+        f'<em>{e(pub["venue"])}</em>{details}.' if pub.get("venue") else "",
+        f'<a href="https://doi.org/{escape(pub["doi"])}">doi:{escape(pub["doi"])}</a>' if pub.get("doi") else "",
+    ]
+    return f'<li>{" ".join(x for x in parts if x)}</li>'
 
 
 def publications(pubs: list[dict], numbered: bool = False) -> str:
