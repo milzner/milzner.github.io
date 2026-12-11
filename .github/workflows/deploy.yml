@@ -35,8 +35,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build site (validates data/cv.toml)
-        run: python build.py
+      # Chrome is preinstalled on GitHub's Ubuntu runners; it prints both CVs to PDF.
+      - name: Build site and CV PDFs (validates data/cv.toml)
+        run: python build.py --pdf
 
       - name: Check links
         uses: lycheeverse/lychee-action@v2

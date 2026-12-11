@@ -10,7 +10,7 @@ Personal website and CV of Miriam Milzner: **[milzner.github.io](https://milzner
 | [`/cv/#academic`](https://milzner.github.io/cv/#academic) | Direct link to the academic view |
 | [`/contact/`](https://milzner.github.io/contact/) | Contact details |
 
-Both CV views print cleanly to A4 (**Save as PDF** button).
+Both CV views are rendered to A4 PDFs at build time (**Download PDF** button).
 
 ## How it works
 
@@ -54,4 +54,5 @@ Requires Python ≥ 3.11. For the right font locally, put the ABC Areal `.woff2`
 
 ```sh
 python3 build.py --serve   # http://localhost:8000 (includes draft reports)
+CHROME=/path/to/chrome python3 build.py --pdf   # also render the CV PDFs (CI does this)
 ```

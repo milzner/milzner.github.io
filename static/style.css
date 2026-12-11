@@ -102,6 +102,7 @@ a:hover { color: var(--muted); }
 }
 .skip:focus { left: var(--s2); }
 
+[hidden] { display: none !important; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -287,7 +288,6 @@ td.date { white-space: nowrap; }
 .cv-switch [role="tab"]:hover { color: inherit; opacity: 0.8; }
 .cv-switch [aria-selected="true"] { background: var(--accent); color: #fff; }
 .cv-switch [aria-selected="true"]:hover { color: #fff; }
-.cv-panel[hidden] { display: none; }
 
 .skills { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s3) var(--s5); margin: 0; }
 .skills dd { margin: 0; }

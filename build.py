@@ -4,6 +4,7 @@
 Standard library only (Python >= 3.11). Output goes to _site/.
 
     python3 build.py            # build (published content only)
+    python3 build.py --pdf      # build and render both CVs to PDF (needs Chrome; path via $CHROME)
     python3 build.py --serve    # build incl. draft reports and preview on http://localhost:8000
 """
 
@@ -11,8 +12,11 @@ import functools
 import hashlib
 import http.server
 import json
+import os
 import shutil
+import subprocess
 import sys
+import threading
 import tomllib
 from datetime import date
 from html import escape
@@ -296,6 +300,7 @@ def page(*, path: str, title: str, description: str, body: str, profile: dict,
 
 
 CV_VIEWS = [("industry", "Industry"), ("academic", "Academic")]
+CV_PDF = {"industry": "miriam-milzner-cv.pdf", "academic": "miriam-milzner-cv-academic.pdf"}  # in /cv/
 
 # Switches between the CV views without reloading. Without JavaScript both views
 # are simply shown one after the other. /cv/#academic opens the academic view;
@@ -335,6 +340,11 @@ def cv_header(cv: dict) -> str:
         f'aria-selected="{"true" if i == 0 else "false"}">{label}</a>'
         for i, (key, label) in enumerate(CV_VIEWS)
     )
+    # One download per view; the tab script shows the one that matches the open tab.
+    downloads = "".join(
+        f'<a class="button" data-view="{key}" href="/cv/{CV_PDF[key]}" download{" hidden" if i else ""}>Download PDF ↓</a>'
+        for i, (key, _) in enumerate(CV_VIEWS)
+    )
     return f"""
 <header class="page-header cv-header">
   {page_title("Curriculum Vitae", profile)}
@@ -342,7 +352,7 @@ def cv_header(cv: dict) -> str:
   <p class="lede" data-view="academic" hidden>{e(profile["headline"])}</p>
   <div class="actions no-print">
     <div class="cv-switch" role="tablist" aria-label="CV version">{tabs}</div>
-    <button type="button" class="button" onclick="window.print()">Save as PDF ↓</button>
+    {downloads}
   </div>
   {info([("Now", f'{e(job["role"])}, {e(job["org"])}'), ("Location", escape(profile["location"])),
          ("Email", mail_link(profile)), ("Elsewhere", link_list(profile.get("links", [])))])}
@@ -602,6 +612,31 @@ def build(include_drafts: bool = False) -> None:
     print(f"Built {len(pages)} pages into {OUT.relative_to(ROOT)}/")
 
 
+def render_pdfs() -> None:
+    """Print each CV view to PDF with headless Chrome, served from _site/ so fonts and CSS load."""
+    chrome = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
+    if not chrome:
+        sys.exit("Chrome not found: set $CHROME to its executable")
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args) -> None:
+            pass
+
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=OUT)) as httpd:
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        for key, _ in CV_VIEWS:
+            target = OUT / "cv" / CV_PDF[key]
+            subprocess.run(
+                [chrome, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
+                 "--virtual-time-budget=5000", f"--print-to-pdf={target}",
+                 f"http://127.0.0.1:{httpd.server_address[1]}/cv/#{key}"],
+                check=True, capture_output=True,
+            )
+            if not target.exists():
+                sys.exit(f"Chrome did not write {target}")
+            print(f"  pdf: /cv/{CV_PDF[key]}")
+        httpd.shutdown()
+
+
 def serve() -> None:
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=OUT)
     with http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler) as httpd:
@@ -614,5 +649,7 @@ if __name__ == "__main__":
         build(include_drafts="--serve" in sys.argv)
     except DataError as err:
         sys.exit(str(err))
+    if "--pdf" in sys.argv:
+        render_pdfs()
     if "--serve" in sys.argv:
         serve()
