@@ -129,7 +129,7 @@ main { padding-top: var(--s7); padding-bottom: var(--s8); }
   text-decoration: none;
 }
 .brand:hover { color: inherit; }
-nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s8); }
+nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s7); }
 nav a:hover, nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 0.3em; }
 
 .site-footer {
@@ -348,7 +348,6 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
 @media screen and (max-width: 48rem) {
   main, .site-footer, .site-header .wrap { padding-inline: var(--s5); }
   nav { gap: var(--s2) var(--s5); }
-  nav a { font-size: var(--fs-sm); }
   .home { grid-template-columns: 1fr; gap: var(--s6); padding-top: 0; }
   .home-image { width: 14rem; }
   div.home-image { display: none; }
