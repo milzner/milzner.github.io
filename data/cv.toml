@@ -124,7 +124,8 @@ influence-operation data), network analysis, validated LLM summaries and qualita
 triangulation. Coordinated climate denial was rare: most campaigns hijacked the \
 summits' attention for other causes.
 """
-links = [{ label = "coorsim on GitHub", url = "https://github.com/thieled/coorsim" }]
+# TODO: add the DOI as `url` once the paper is online.
+links = [{ label = "Read the paper (forthcoming)" }]
 # TODO once public: { label = "Code & data", url = "https://doi.org/10.7910/DVN/S0BIJD" }
 
 [[projects]]
@@ -225,7 +226,7 @@ audience = ["academic"]
 # ---------------------------------------------------------------------------
 
 [[service]]
-text = "Doctoral Representative (May 2026 – Oct 2027): co-designed and ran the institute-wide Doctoral Researcher Survey 2026 and defended its findings before the institute's board; work with the board on behalf of all doctoral researchers"
+text = "Doctoral Representative, Weizenbaum Institute (May 2026 – Oct 2027): co-designed and ran the Doctoral Researcher Survey 2026; work with the board on behalf of all doctoral researchers"
 
 [[service]]
 text = "Peer reviewer for Q1 journals (Information, Communication & Society; Communication Methods and Measures; PLOS One), assuring methodological rigor before publication"
@@ -258,7 +259,6 @@ field = "Political Science and Economics"
 institution = "Friedrich-Alexander-Universität Erlangen-Nürnberg"
 start = "2018-10"
 end = "2020-09"
-audience = ["academic"]
 
 [[education]]
 degree = "B.A."
@@ -266,16 +266,6 @@ field = "Communication Science"
 institution = "Friedrich Schiller University Jena"
 start = "2015-10"
 end = "2019-03"
-audience = ["academic"]
-
-# Industry CV: both bachelor's degrees in one entry.
-[[education]]
-degree = "B.A."
-field = "Communication Science; Political Science and Economics"
-institution = "Friedrich Schiller University Jena · Friedrich-Alexander-Universität Erlangen-Nürnberg"
-start = "2015-10"
-end = "2020-09"
-audience = ["industry"]
 
 # ---------------------------------------------------------------------------
 # Publications: status = published | accepted | submitted | wip

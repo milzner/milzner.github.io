@@ -142,7 +142,10 @@ def mail_link(profile: dict, label: str = "") -> str:
 
 
 def link_list(links: list[dict]) -> str:
-    return " · ".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in links)
+    """Links joined by middots; a link without `url` (not online yet) shows as plain text."""
+    return " · ".join(
+        f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' if l.get("url") else escape(l["label"]) for l in links
+    )
 
 
 STATUS_LABEL = {"published": "Published", "accepted": "Accepted", "ongoing": "Ongoing"}

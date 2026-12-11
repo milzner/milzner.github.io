@@ -249,7 +249,6 @@ ul.refs { list-style: none; padding-left: 0; }
 .refs li { margin-bottom: var(--s4); }
 .refs li::marker { color: var(--muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
 
-.links { margin-top: var(--s3); }
 
 /* Dated rows: date left in mono, details right */
 .date, .skills dt { font: 400 var(--fs-xs) / 1.6 var(--font-mono); color: var(--muted); white-space: nowrap; }
@@ -267,11 +266,13 @@ ul.refs { list-style: none; padding-left: 0; }
 .dated li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s5); margin-bottom: var(--s4); }
 
 /* Work (CV highlights) */
-.works { display: grid; gap: var(--s5); }
-.work { border: 1px solid var(--line); padding: var(--s5); }
-.work-meta { font-size: var(--fs-xs); color: var(--muted); margin-bottom: var(--s3); }
-.work h3 { margin-bottom: var(--s2); }
-.works + .more { margin-top: var(--s4); }
+.work { padding-block: var(--s5); border-top: 1px solid var(--line); }
+.work:first-child { border-top: 0; padding-top: 0; }
+.work-meta { font-size: var(--fs-xs); color: var(--muted); margin-bottom: var(--s2); }
+.work h3 { font-weight: 400; margin-bottom: var(--s1); }
+.work h3 + p { margin-bottom: 0; }
+.links { margin-top: var(--s2); }
+.works + .more { margin-top: var(--s2); }
 
 /* =========================================================================
    CV
@@ -384,13 +385,10 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .dated li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s4); }
   .skills { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2) var(--s4); }
   .refs li, .dated li { margin-bottom: var(--s2); }
-  .works { gap: var(--s4); }
   .bullets { padding-left: 1.3em; }
   .bullets li { margin-bottom: var(--s1); }
-  .work { border: 0; border-top: 1px solid var(--line); padding: var(--s4) 0 0; }
-  .work:first-child { border-top: 0; padding-top: 0; }
-  .work-meta { margin-bottom: var(--s1); }
-  .work { padding: var(--s3); }
+  .work { padding-block: var(--s3); }
+  .work:first-child { padding-top: 0; }
   a { text-decoration: none; }
 }
 
