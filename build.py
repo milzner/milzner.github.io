@@ -28,6 +28,7 @@ STATIC = ROOT / "static"
 OUT = ROOT / "_site"
 SITE_URL = "https://milzner.github.io"
 AUDIENCES = {"industry", "academic"}
+PEER_REVIEWED = {"published", "accepted"}  # publication statuses; the others are work in progress
 # Changes with the stylesheet's content, so browsers fetch a new version instead of a cached one.
 CSS_VERSION = hashlib.sha256((STATIC / "style.css").read_bytes()).hexdigest()[:10]
 
@@ -55,7 +56,7 @@ def validate(cv: dict) -> None:
                 if value and value != "present" and not _is_month(value) and section != "teaching":
                     errors.append(f"{section}[{i}].{key}: expected YYYY-MM, got {value!r}")
     for i, pub in enumerate(cv.get("publications", [])):
-        if pub.get("status") not in {"published", "accepted", "submitted", "wip"}:
+        if pub.get("status") not in PEER_REVIEWED | {"submitted", "wip"}:
             errors.append(f"publications[{i}]: invalid status {pub.get('status')!r}")
     for i, exp in enumerate(cv.get("experience", [])):
         aud = exp.get("audience", AUDIENCES)
@@ -216,29 +217,18 @@ def service(entries: list[dict]) -> str:
     )
 
 
-def dated_list(entries: list[dict], detail_key: str) -> str:
-    rows = "".join(
-        entry(month(x["date"]), e(x["title"]), f'<p class="muted">{e(x[detail_key])}</p>') for x in entries
-    )
+def dated_list(entries: list[dict], detail, when=lambda x: month(x["date"])) -> str:
+    """A compact list: date left; title, then `detail(entry)` (HTML) in grey."""
+    rows = "".join(entry(when(x), e(x["title"]), f'<p class="muted">{detail(x)}</p>') for x in entries)
     return f'<div class="list">{rows}</div>'
 
 
 ROLE_LABEL = {"presenting": "Presenting author", "co-author": "Co-author"}
 
 
-def talks(entries: list[dict]) -> str:
-    """Presentations: date on the left; title, then role, event and co-authors in grey."""
-    rows = []
-    for t in entries:
-        with_ = f' · with {e(t["with"])}' if t.get("with") else ""
-        rows.append(entry(month(t["date"]), e(t["title"]),
-                          f'<p class="muted">{ROLE_LABEL[t["role"]]} · {e(t["event"])}{with_}</p>'))
-    return f'<div class="list">{"".join(rows)}</div>'
-
-
-def panels(entries: list[dict]) -> str:
-    rows = "".join(entry(month(t["date"]), e(t["title"]), f'<p class="muted">{e(t["event"])}</p>') for t in entries)
-    return f'<div class="list">{rows}</div>'
+def talk_detail(t: dict) -> str:
+    with_ = f' · with {e(t["with"])}' if t.get("with") else ""
+    return f'{ROLE_LABEL[t["role"]]} · {e(t["event"])}{with_}'
 
 
 # --------------------------------------------------------------------------
@@ -423,16 +413,20 @@ def report_cards(reports: list[dict]) -> str:
     return f'<ul class="report-cards">{cards}</ul>'
 
 
+REPORTS_LEDE = ("I turn my research into short, evidence-based reports: what happened, how I found it, "
+                "and how confident I am. Written for trust & safety teams, journalists and policymakers.")
+
+
 def reports_index(reports: list[dict], profile: dict) -> str:
     listing = report_cards(reports) if reports else '<p class="notice">The first report is in progress.</p>'
     body = f"""
 <header class="page-header">
   {page_title("Reports", profile)}
-  <p class="lede">I turn my research into short, evidence-based reports: what happened, how I found it, and how confident I am. Written for trust &amp; safety teams, journalists and policymakers.</p>
+  <p class="lede">{escape(REPORTS_LEDE)}</p>
 </header>
 {listing}"""
     return page(path="/reports/", title=f"Project reports: {profile['name']}",
-                description=f"Investigation reports by {profile['name']} on coordination and manipulation online.",
+                description=REPORTS_LEDE,
                 body=body, profile=profile)
 
 
@@ -442,7 +436,7 @@ def tactics_table(tactics: list[dict]) -> str:
         f'<td>{e(t["technique"])}</td><td>{e(t["observed"])}</td></tr>' for t in tactics)
     return (f'<p>Tactics and techniques mapped to the <a href="{DISARM_URL}">DISARM Red Framework</a>, '
             'the shared vocabulary for influence operations modelled on MITRE ATT&amp;CK.</p>'
-            '<div class="table-wrap"><table class="index ttp"><thead><tr><th>ID</th><th>Tactic</th>'
+            '<div class="table-wrap"><table class="ttp"><thead><tr><th>ID</th><th>Tactic</th>'
             f'<th>Technique</th><th>Observed</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 
@@ -552,9 +546,8 @@ def home(cv: dict) -> str:
 
 def cv_industry(cv: dict) -> str:
     a = "industry"
-    pubs = cv["publications"]
-    n_peer = sum(1 for x in pubs if x["status"] in {"published", "accepted"})
-    n_talks = sum(1 for t in cv["talks"] if t["role"] != "chair")
+    n_peer = sum(1 for x in cv["publications"] if x["status"] in PEER_REVIEWED)
+    n_talks = len(cv["presentations"])
     more = (f'<p class="muted more">{n_peer} peer-reviewed articles · {n_talks} conference talks · '
             '<a href="#academic">full list in the academic CV</a></p>')
     return f"""
@@ -568,23 +561,20 @@ def cv_industry(cv: dict) -> str:
 def cv_academic(cv: dict) -> str:
     a = "academic"
     pubs = cv["publications"]
-    published = [x for x in pubs if x["status"] in {"published", "accepted"}]
-    progress = [x for x in pubs if x["status"] in {"submitted", "wip"}]
-    exp = for_audience(cv["experience"], a)
-    teaching = "".join(
-        entry(e(t["date"]), e(t["title"]), f'<p class="muted">{e(t["details"])}</p>') for t in cv["teaching"]
-    )
+    published = [x for x in pubs if x["status"] in PEER_REVIEWED]
+    progress = [x for x in pubs if x["status"] not in PEER_REVIEWED]
+    teaching = dated_list(cv["teaching"], lambda x: e(x["details"]), when=lambda x: e(x["date"]))  # free-text dates
     return f"""
 {section("Education", education(for_audience(cv["education"], a)))}
-{section("Positions", experience(exp, a))}
+{section("Positions", experience(for_audience(cv["experience"], a), a))}
 {section("Publications", publications(published), "publications")}
 {section("Work in progress", publications(progress))}
-{section("Conference and workshop presentations", talks([t for t in cv["talks"] if t["role"] != "chair"]), "talks")}
-{section("Panels chaired", panels([t for t in cv["talks"] if t["role"] == "chair"]))}
+{section("Conference and workshop presentations", dated_list(cv["presentations"], talk_detail), "talks")}
+{section("Panels chaired", dated_list(cv["chairs"], lambda x: e(x["event"])))}
 {section("Teaching", teaching)}
-{section("Training", dated_list(cv["training"], "details"))}
+{section("Training", dated_list(cv["training"], lambda x: e(x["details"])))}
 {section("Academic community", service(for_audience(cv["service"], a)))}
-{section("Transfer", dated_list(cv["transfer"], "kind"))}
+{section("Transfer", dated_list(cv["transfer"], lambda x: e(x["kind"])))}
 {section("Skills", skills(for_audience(cv["skills"], a), cv["languages"]))}"""
 
 
@@ -616,43 +606,49 @@ def build(include_drafts: bool = False) -> None:
     # Talks, transfer and training newest first, regardless of order in the data file.
     for key in ("talks", "transfer", "training"):
         cv[key].sort(key=lambda x: x["date"], reverse=True)
+    cv["presentations"] = [t for t in cv["talks"] if t["role"] != "chair"]
+    cv["chairs"] = [t for t in cv["talks"] if t["role"] == "chair"]
 
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(STATIC, OUT)
 
-    reports = load_reports()
-    published = [r for r in reports if not r.get("draft")]
+    # Draft reports are built only for local previews (--serve), never for the deployed site.
+    reports = [r for r in load_reports() if include_drafts or not r.get("draft")]
+    drafts = {f"reports/{r['slug']}/index.html" for r in reports if r.get("draft")}
 
     pages = {
         "index.html": home(cv),
         "cv/index.html": cv_page(cv),
         "contact/index.html": contact(cv["profile"]),
+        "reports/index.html": reports_index(reports, cv["profile"]),
+        **{f"reports/{r['slug']}/index.html": report_page(r, cv["profile"]) for r in reports},
     }
-    for r in published:
-        pages[f"reports/{r['slug']}/index.html"] = report_page(r, cv["profile"])
-    # The overview lists published reports; local previews also show drafts (marked "Draft").
-    pages["reports/index.html"] = reports_index(reports if include_drafts else published, cv["profile"])
-    # Drafts only exist in local previews, never in the deployed site.
-    drafts = {
-        f"reports/{r['slug']}/index.html": report_page(r, cv["profile"])
-        for r in reports if r.get("draft") and include_drafts
-    }
-
-    for rel, html in {**pages, **drafts}.items():
+    for rel, html in pages.items():
         target = OUT / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
     for rel in drafts:
         print(f"  draft (not linked): /{rel.removesuffix('index.html')}")
 
-    urls = "".join(f"<url><loc>{SITE_URL}/{rel.removesuffix('index.html')}</loc></url>" for rel in pages)
+    urls = "".join(f"<url><loc>{SITE_URL}/{rel.removesuffix('index.html')}</loc></url>"
+                   for rel in pages if rel not in drafts)
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',
         encoding="utf-8",
     )
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
-    print(f"Built {len(pages)} pages into {OUT.relative_to(ROOT)}/")
+    print(f"Built {len(pages) - len(drafts)} pages into {OUT.relative_to(ROOT)}/")
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args) -> None:
+        pass
+
+
+def static_server(port: int, handler=http.server.SimpleHTTPRequestHandler) -> http.server.ThreadingHTTPServer:
+    """Serve _site/ on localhost (port 0 picks a free one)."""
+    return http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(handler, directory=OUT))
 
 
 def render_pdfs() -> None:
@@ -660,11 +656,7 @@ def render_pdfs() -> None:
     chrome = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
         sys.exit("Chrome not found: set $CHROME to its executable")
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *args) -> None:
-            pass
-
-    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=OUT)) as httpd:
+    with static_server(0, QuietHandler) as httpd:
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         for key, _ in CV_VIEWS:
             target = OUT / "cv" / CV_PDF[key]
@@ -681,8 +673,7 @@ def render_pdfs() -> None:
 
 
 def serve() -> None:
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=OUT)
-    with http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler) as httpd:
+    with static_server(8000) as httpd:
         print("Serving on http://localhost:8000 (Ctrl+C to stop)")
         httpd.serve_forever()
 
