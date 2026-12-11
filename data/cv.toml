@@ -9,9 +9,11 @@ name = "Miriam Milzner"
 location = "Berlin, Germany"
 email = "miriam.milzner@gmail.com"
 
-# Picture on the home page, and the image shown when the site is shared (social media can't show SVG).
-photo = "/img/network.svg"
-photo_alt = "Network diagram: a cluster of coordinated accounts highlighted in blue"
+# Picture on the home page: put the file in static/img/ and uncomment.
+# Without one, its column on the right stays empty.
+# photo = "/img/portrait.jpg"
+# photo_alt = "Portrait of Miriam Milzner"
+# Image shown when the site is shared (social media can't show SVG).
 share_image = "/img/og.png"
 
 # Short headline (CV and search/preview description) and the home page intro in first person.

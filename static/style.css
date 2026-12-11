@@ -22,7 +22,6 @@
   --rule: #111111;        /* section rules */
   --soft: #efefef;        /* pills, panels */
   --accent: #2337ff;      /* personal colour (ultramarine): buttons, active pills */
-  --accent-soft: #e3e6ff; /* notes */
   --header-bg: rgba(255, 255, 255, 0.94);
 
   --font: "ABC Areal", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -63,7 +62,6 @@
     --soft: #232323;
     --header-bg: rgba(17, 17, 17, 0.94);
     --accent: #6f7dff;
-    --accent-soft: #232a66;
   }
 }
 
@@ -219,7 +217,7 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
 /* Note (Dinamo style, in the accent colour) */
 .notice {
   max-width: 34rem; padding: var(--s4) var(--s5);
-  background: var(--accent-soft); color: var(--text); border-radius: 16px;
+  background: var(--accent); color: #fff; border-radius: 16px;
   font: 400 var(--fs-sm) / 1.45 var(--font-mono);
 }
 .report > .notice { margin-bottom: var(--s6); }
@@ -350,6 +348,7 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   nav { gap: var(--s2) var(--s5); }
   .home { grid-template-columns: 1fr; gap: var(--s6); padding-top: 0; }
   .home-image { width: 14rem; }
+  div.home-image { display: none; }
   .home .intro > p:first-of-type { margin-top: 0; }
   .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .block { grid-template-columns: 1fr; gap: var(--s4); }

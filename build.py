@@ -466,7 +466,7 @@ def home(cv: dict) -> str:
     intro = "".join(f"<p>{e(par)}</p>" for par in p["intro"])
     photo = (
         f'<img class="home-image" src="{escape(p["photo"])}" alt="{escape(p["photo_alt"])}" width="1200" height="1200">'
-        if p.get("photo") else ""
+        if p.get("photo") else '<div class="home-image" aria-hidden="true"></div>'  # keeps the space free
     )
     body = f"""
 <section class="home">
