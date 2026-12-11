@@ -233,8 +233,6 @@ div.home-image { border: 1px solid var(--line); aspect-ratio: auto; align-self: 
 }
 .status { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.02em; }
 .status-ongoing { background: var(--soft); }
-.status-accepted { background: var(--accent); color: #fff; }
-.status-published { background: var(--text); color: var(--bg); }
 .confidence-high { background: var(--text); color: var(--bg); }
 .confidence-moderate { border-color: var(--text); color: var(--text); }
 .confidence-low { border-color: var(--muted); color: var(--muted); }
@@ -268,8 +266,7 @@ td.date { white-space: nowrap; }
 .dated li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s5); margin-bottom: var(--s4); }
 
 /* Work (CV highlights) */
-/* Projects use the entry layout: status and short title in the date column */
-.works .status { margin-bottom: var(--s1); }
+/* Projects use the entry layout: short title in the date column */
 .works .entry h3 { margin-bottom: var(--s1); }
 .works .entry p { margin: 0; }
 .works .entry .links { margin-top: var(--s2); }

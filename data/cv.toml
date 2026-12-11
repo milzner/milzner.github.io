@@ -98,20 +98,17 @@ level = "A2"
 
 # ---------------------------------------------------------------------------
 # Projects: shown in the industry CV under “Selected projects & findings”:
-# status and a short title on the left, a 2–3 line summary on the right.
-# status: published | accepted | ongoing
+# short title on the left, a 2–3 line summary on the right.
 # Only show results that are already public (talks, published papers).
 # ---------------------------------------------------------------------------
 
 [[projects]]
 title = "Attributing coordinated manipulation online"
-status = "published"
 summary = "We developed a typology that links a campaign's observable scale, elaborateness and disguise to the resources, stakes and strategies of the actors behind it."
 links = [{ label = "Read the paper", url = "https://doi.org/10.1177/14614448251350100" }]
 
 [[projects]]
 title = "Coordinated manipulation during COP26 & COP27"
-status = "accepted"
 summary = "In 5.8 million tweets, we detected 53 coordinated communities and identified 13 as manipulative, combining the open-source tool coorsim (precision 0.76, recall 0.63; Twitter benchmark data) and validated LLM annotation. Coordinated climate denial was rare: most campaigns hijacked the summits' attention for other causes."
 # TODO: add the DOI as `url` once the paper is online.
 links = [{ label = "Read the paper (forthcoming)" }]
@@ -119,7 +116,6 @@ links = [{ label = "Read the paper (forthcoming)" }]
 
 [[projects]]
 title = "Multimodality and inauthenticity"
-status = "ongoing"
 summary = "I build multiplex coordination networks (multimodal) and assess detected communities by weak indicators of deception, content, motive and orchestration."
 # TODO: add the DOI as `url` once the paper is online.
 links = [{ label = "Read the paper (forthcoming)" }]

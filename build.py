@@ -58,9 +58,6 @@ def validate(cv: dict) -> None:
     for i, pub in enumerate(cv.get("publications", [])):
         if pub.get("status") not in {"published", "accepted", "submitted", "wip"}:
             errors.append(f"publications[{i}]: invalid status {pub.get('status')!r}")
-    for i, proj in enumerate(cv.get("projects", [])):
-        if proj.get("status") not in {"published", "accepted", "ongoing"}:
-            errors.append(f"projects[{i}]: invalid status {proj.get('status')!r}")
     for i, exp in enumerate(cv.get("experience", [])):
         aud = exp.get("audience", AUDIENCES)
         if "industry" in aud and "industry" not in exp:
@@ -153,14 +150,10 @@ def link_list(links: list[dict]) -> str:
     )
 
 
-STATUS_LABEL = {"published": "Published", "accepted": "Accepted", "ongoing": "Ongoing"}
-
-
 def project(p: dict) -> str:
-    """Like an experience entry: status and short title on the left, summary on the right."""
-    meta = f'<span class="status status-{p["status"]}">{STATUS_LABEL[p["status"]]}</span><br>{e(p["title"])}'
+    """Like an experience entry: short title on the left, summary on the right."""
     links = f'<p class="links">{link_list(p["links"])}</p>' if p.get("links") else ""
-    return entry(meta, "", f'<p>{e(p["summary"])}</p>{links}')
+    return entry(e(p["title"]), "", f'<p>{e(p["summary"])}</p>{links}')
 
 
 def project_list(projects: list[dict]) -> str:
