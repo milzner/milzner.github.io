@@ -173,7 +173,7 @@ role = "Research Associate"
 unit = "Research unit “Method Lab”"
 start = "2025-12"
 end = "present"
-academic = "Methodological support for researchers across the institute: methods consulting, a workshop program of about five workshops a year with internationally renowned experts, and a self-study resource collection covering six methods, from automated content analysis to ethnography and survey research."
+academic = "Methodological support for researchers across the institute: methods consulting, developing a yearly workshop program with internationally renowned experts, and building a self-study resource collection covering six methods, from automated content analysis to ethnography and survey research."
 industry = [
   "Serve as the go-to internal consultant on research methods for ~100 researchers, advising stakeholders across all research groups on analytical approaches",
   "Run the institute's methods enablement program: assessed training needs and built a curriculum of ~5 workshops a year (~20 participants each), planned and delivered end to end, including sessions with internationally renowned experts",
