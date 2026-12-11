@@ -112,6 +112,8 @@ I build multilayer coordination networks (video, text, links), calibrate each la
 against its platform baseline, and assess detected communities by weak indicators \
 of deception, content, motive and orchestration.
 """
+# TODO: add the DOI as `url` once the paper is online.
+links = [{ label = "Read the paper (forthcoming)" }]
 
 [[projects]]
 title = "Climate advocacy or manipulation? Coordination during COP26 & COP27"
