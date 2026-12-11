@@ -156,7 +156,7 @@ end = "present"
 industry = [
   "Drive 10 research projects end to end, from scoping and data collection to analysis and delivery: 3 as lead, 7 as co-author",
   "Design and run scalable data pipelines: cross-platform, multilingual data collection via APIs and scraping, and multimodal analysis on cloud/HPC infrastructure",
-  "Collaborate in international, cross-institutional teams with Git/GitHub-based workflows, delivering 5 peer-reviewed articles (5 more submitted or in preparation) and 20+ talks at international conferences (ICA, AoIR, ECPR, MISDOOM)",
+  "Collaborate in international, cross-institutional teams with Git/GitHub-based workflows, delivering 5 peer-reviewed articles (5 more submitted or in preparation) and 20+ talks at international conferences (e.g., ICA and AoIR)",
   "Communicate findings to non-specialist stakeholders and the public, including a talk at re:publica and a guest appearance on SWR Das Wissen, plus podcasts and practitioner publications",
   "Contribute to progress reporting for the institute's public funder, the Federal Ministry of Research, Technology and Space (BMFTR, formerly BMBF)",
 ]
