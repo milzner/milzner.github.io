@@ -472,7 +472,6 @@ def home(cv: dict) -> str:
 <section class="home">
   <div class="intro">
     <h1 class="visually-hidden">{escape(p["name"])}</h1>
-    <p>{escape(p["name"])} is a {e(p["headline_home"])}.</p>
     {intro}
     <p class="actions">
       <a class="button" href="/cv/">Read the CV</a>

@@ -176,7 +176,7 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
    ========================================================================= */
 /* Text takes the remaining width, the portrait a fixed share at the right edge. */
 .home {
-  display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 30vw, 26rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 32vw, 28rem);
   align-items: stretch;
   gap: var(--s7);
   padding-top: var(--s7);
@@ -184,7 +184,7 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
 /* Text block as tall as the portrait: buttons sit on its bottom edge */
 .home .intro {
   display: flex; flex-direction: column;
-  font-size: clamp(var(--fs-md), 1.6vw, 1.4375rem); line-height: 1.3;
+  font-size: clamp(var(--fs-md), 1.45vw, 1.3125rem); line-height: 1.3;
 }
 .home .intro p { margin-bottom: 1em; }
 /* First line flush with the top edge of the portrait */

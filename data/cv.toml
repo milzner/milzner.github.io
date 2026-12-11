@@ -13,12 +13,13 @@ email = "miriam.milzner@gmail.com"
 photo = "/img/illustration.jpg"
 photo_alt = "Illustrated portrait of Miriam Milzner"
 
-# Short headline under the name (home page and CV) and a personal intro in first person.
+# Short headline (CV and search/preview description) and the home page intro in first person.
 headline_home = "PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
 
 intro = [
-  "I detect coordinated (inauthentic) behavior and manipulation online at scale with multilayer networks and text-as-data methods, then assess it with validated LLM annotation and close reading. Patterns are easy to find; judging what they mean takes careful, transparent interpretation.",
-  "I share code and data openly and build reproducible pipelines, because research on public communication should itself be accountable.",
+  "I am a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute, studying coordination, manipulation and harm in digital public communication.",
+  "I detect coordinated (inauthentic) behavior and manipulation online at scale with multiplex networks and text-as-data methods, and assess what I find with validated LLM annotation and close reading. Finding patterns is only the first step; judging what they mean takes careful, transparent interpretation. Trained as a communication scientist and in computational methods, I bring both together.",
+  "Open science guides how I work: I share code and data openly, build reproducible pipelines and develop open-source tools such as coorsim, because research on public communication should itself be accountable.",
 ]
 
 [[profile.links]]
