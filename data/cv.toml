@@ -14,8 +14,12 @@ email = "miriam.milzner@gmail.com"
 # photo = "/img/portrait.jpg"
 # photo_alt = "Portrait of Miriam Milzner"
 
-# Short headline (CV lede and search/preview description) and the home page intro in first person.
+# Short headline: academic CV and search/preview description.
 headline = "PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
+# Headline of the industry CV.
+headline_industry = "Data scientist detecting coordinated manipulation and influence operations across platforms, from large-scale network detection to evidence-based assessment"
+
+# Home page intro, in first person.
 
 intro = [
   "I am a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute, studying coordination, manipulation and harm in digital public communication.",
@@ -157,14 +161,11 @@ unit = "Research group “Dynamics of Digital Mobilization”"
 start = "2023-01"
 end = "present"
 industry = [
-  "Co-developed and evaluated coorsim, an open-source embedding-based tool for detecting coordinated posting (precision 0.76, recall 0.63 on Twitter's influence-operation benchmark data)",
-  "Detected 53 coordinated communities in 5.8M tweets around COP26/COP27 and identified 13 manipulative campaigns across five types through triangulation",
-  "Extend detection to TikTok with multilayer networks (video, text and link layers), each calibrated against its platform baseline",
-  "Assess whether coordinated communities amount to manipulation by aggregating weak indicators of deception, content, motive and orchestration",
-  "Characterize campaigns with validated LLM-based annotation; run multimodal pipelines on cloud/HPC infrastructure",
-  "Design cross-platform, multilingual data collection via APIs and scraping",
-  "Published 5 peer-reviewed articles and delivered 20+ talks at international conferences (ICA, AoIR, ECPR, MISDOOM)",
-  "Translate findings for non-specialist audiences: re:publica, SWR radio, podcasts and practitioner publications",
+  "Drive 10 research projects end to end, from scoping and data collection to analysis and delivery: 3 as lead, 7 as collaborator",
+  "Design and run scalable data pipelines: cross-platform, multilingual data collection via APIs and scraping, and multimodal analysis on cloud/HPC infrastructure",
+  "Collaborate in international, cross-institutional teams with Git/GitHub-based workflows, delivering 5 peer-reviewed articles (5 more submitted or in preparation) and 20+ talks at international conferences (ICA, AoIR, ECPR, MISDOOM)",
+  "Communicate findings to non-specialist stakeholders and the public: re:publica, SWR radio, podcasts and practitioner publications",
+  "Contribute to progress reporting for the institute's public funder, the Federal Ministry of Education and Research (BMBF), turning research progress into funder-facing deliverables",
 ]
 
 [[experience]]
@@ -174,9 +175,10 @@ role = "Research Associate"
 unit = "Research unit “Method Lab”"
 start = "2025-12"
 end = "present"
-# TODO: replace with 1–2 concrete bullets on what you do in the Method Lab
 industry = [
-  "Support computational methods across the institute's research groups",
+  "Serve as the go-to internal consultant on research methods for ~100 researchers, advising stakeholders across all research groups on analytical approaches",
+  "Run the institute's methods enablement program: assessed training needs and built a curriculum of ~5 workshops a year (~20 participants each), planned and delivered end to end, including sessions with internationally renowned experts",
+  "Built and maintain a self-service knowledge base (R bookdown website) that lets researchers upskill independently: hundreds of curated resources across 6 methods, from automated content analysis to ethnography and survey research",
 ]
 
 [[experience]]

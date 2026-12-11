@@ -299,6 +299,7 @@ CV_SWITCH_JS = """<script>
     const el = hash && document.getElementById(hash);
     const panel = (el && el.closest('.cv-panel')) || panels[0];
     panels.forEach(p => { p.hidden = p !== panel; });
+    document.querySelectorAll('[data-view]').forEach(v => { v.hidden = v.dataset.view !== panel.id; });
     tabs.forEach(t => {
       const on = t.getAttribute('aria-controls') === panel.id;
       t.setAttribute('aria-selected', on);
@@ -328,7 +329,8 @@ def cv_header(cv: dict) -> str:
     return f"""
 <header class="page-header cv-header">
   {page_title("Curriculum Vitae", profile)}
-  <p class="lede">{e(profile["headline"])}</p>
+  <p class="lede" data-view="industry">{e(profile["headline_industry"])}</p>
+  <p class="lede" data-view="academic" hidden>{e(profile["headline"])}</p>
   <div class="actions no-print">
     <div class="cv-switch" role="tablist" aria-label="CV version">{tabs}</div>
     <button type="button" class="button" onclick="window.print()">Save as PDF ↓</button>
