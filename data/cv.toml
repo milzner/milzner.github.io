@@ -77,7 +77,7 @@ items = [
   "Quarto",
   "Reproducible research",
   "Agentic coding (Claude Code)",
-  "LLM APIs for annotation pipelines",
+  "LLM annotation pipelines (OpenAI API, local models via Ollama)",
 ]
 
 [[languages]]
