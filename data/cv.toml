@@ -22,7 +22,7 @@ headline = "PhD candidate and research associate studying information integrity 
 intro = [
   "I'm a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute. I'm interested in what happens to information online: how it spreads, who amplifies it, how it gets distorted, and when that turns into harm.",
   "Right now, that means tracing coordinated campaigns across platforms. Multiplex networks and natural language processing help me find patterns at scale; validated LLM annotation and close reading help me understand what they mean. Trained as a communication scientist and in computational methods, I bring both together.",
-  "I care as much about how research is done as about what it finds. I build reproducible pipelines, share my code openly and develop open-source tools. My grounding in rigorous methods, scientific judgment and critical thinking shapes how I design and implement agentic AI workflows. In the Weizenbaum Institute's working groups on AI and Open Research, I work with colleagues on how to put these practices in place rigorously and at scale across a research institution.",
+  "I care as much about how research is done as about what it finds. I build reproducible pipelines, share my code openly and develop open-source tools. My grounding in rigorous methods, scientific judgment and critical thinking also shapes how I design and implement agentic AI workflows. In the Weizenbaum Institute's working groups on AI and Open Research, I work with colleagues on how to put these practices in place at scale across a research institution.",
 ]
 
 [[profile.links]]
