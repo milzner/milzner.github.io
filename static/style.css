@@ -158,7 +158,7 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
 }
 .info > div { border-top: 1px solid var(--line); padding-top: var(--s2); }
 .info dt { color: var(--muted); margin-bottom: var(--s1); }
-.info dd { margin: 0; }
+.info dd { margin: 0; overflow-wrap: anywhere; }
 
 /* Content block: mono label left, content right */
 .block {
@@ -191,8 +191,8 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
 @supports (text-box: trim-start cap alphabetic) {
   .home .intro > p:first-of-type { margin-top: 0; text-box: trim-start cap alphabetic; }
 }
-.home .intro .actions { margin: auto 0 0; padding-top: var(--s5); }
-.home .button { font-size: var(--fs-md); padding: var(--s1) var(--s4); }
+/* Contact row on the bottom edge (the menu already links the pages) */
+.home .intro .info { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: auto 0 0; padding-top: var(--s6); }
 .home-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; align-self: start; }
 /* Placeholder until there is a photo: an outline of the picture's size */
 div.home-image { border: 1px solid var(--line); aspect-ratio: auto; align-self: stretch; }
@@ -351,6 +351,8 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .home { grid-template-columns: 1fr; gap: var(--s6); padding-top: 0; }
   .home-image { width: 14rem; }
   div.home-image { display: none; }
+  .home .intro .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .intro .info > div:first-child { grid-column: 1 / -1; }
   .home .intro > p:first-of-type { margin-top: 0; }
   .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .block { grid-template-columns: 1fr; gap: var(--s4); }
