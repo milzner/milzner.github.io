@@ -22,6 +22,8 @@
   --rule: #111111;        /* section rules */
   --soft: #efefef;        /* pills, panels */
   --notice: #fff500;      /* yellow notes (text stays black) */
+  --accent: #2337ff;      /* personal colour: ultramarine */
+  --accent-soft: #dfe3ff; /* highlight behind text */
   --header-bg: rgba(255, 255, 255, 0.94);
 
   --font: "ABC Areal", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -61,6 +63,8 @@
     --rule: #ededed;
     --soft: #232323;
     --header-bg: rgba(17, 17, 17, 0.94);
+    --accent: #6f7dff;
+    --accent-soft: #232a66;
   }
 }
 
@@ -171,16 +175,32 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
 /* =========================================================================
    Home: intro left, portrait right edge
    ========================================================================= */
+/* Text takes the remaining width, the portrait a fixed share at the right edge. */
 .home {
-  display: grid; grid-template-columns: minmax(0, 30rem) auto;
-  justify-content: space-between; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 30vw, 26rem);
+  align-items: stretch;
   gap: var(--s7);
   padding-top: var(--s7);
 }
-.home .intro { line-height: 1.3; }
-.home .intro p { margin-bottom: 1.3em; }
-.home .actions { margin-top: var(--s5); }
-.portrait { width: clamp(16rem, 30vw, 26rem); height: auto; display: block; }
+/* Text block as tall as the portrait: buttons sit on its bottom edge */
+.home .intro {
+  display: flex; flex-direction: column;
+  font-size: clamp(var(--fs-md), 1.6vw, 1.4375rem); line-height: 1.3;
+}
+.home .intro p { margin-bottom: 1em; }
+/* First line flush with the top edge of the portrait */
+.home .intro > p:first-of-type { margin-top: -0.32em; }
+@supports (text-box: trim-start cap alphabetic) {
+  .home .intro > p:first-of-type { margin-top: 0; text-box: trim-start cap alphabetic; }
+}
+.home .intro .actions { margin: auto 0 0; padding-top: var(--s5); }
+.home .button { font-size: var(--fs-md); padding: var(--s1) var(--s4); }
+.portrait { align-self: start; }
+.portrait { width: 100%; height: auto; display: block; }
+
+mark { background: var(--accent-soft); color: inherit; padding: 0 0.12em; border-radius: 3px; }
+.button.accent { background: var(--accent); color: #fff; }
+.button.accent:hover { color: #fff; }
 
 /* =========================================================================
    Components
@@ -334,6 +354,7 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   nav { gap: var(--s2) var(--s5); }
   .home { grid-template-columns: 1fr; gap: var(--s6); padding-top: 0; }
   .portrait { width: 14rem; }
+  .home .intro > p:first-of-type { margin-top: 0; }
   .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .block { grid-template-columns: 1fr; gap: var(--s4); }
   .bluf.block { padding: var(--s5); }

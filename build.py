@@ -461,6 +461,12 @@ def contact(profile: dict) -> str:
 def home(cv: dict) -> str:
     p = cv["profile"]
     intro = "".join(f"<p>{e(par)}</p>" for par in p["intro"])
+    headline = e(p["headline_home"])
+    if p.get("highlight"):
+        mark = e(p["highlight"])
+        if mark not in headline:
+            raise DataError(f"profile.highlight {p['highlight']!r} does not occur in headline_home")
+        headline = headline.replace(mark, f"<mark>{mark}</mark>", 1)
     photo = (
         f'<img class="portrait" src="{escape(p["photo"])}" alt="{escape(p["photo_alt"])}" width="640" height="640">'
         if p.get("photo") else ""
@@ -469,10 +475,10 @@ def home(cv: dict) -> str:
 <section class="home">
   <div class="intro">
     <h1 class="visually-hidden">{escape(p["name"])}</h1>
-    <p>{escape(p["name"])} is a {e(p["headline_home"])}.</p>
+    <p>{escape(p["name"])} is a {headline}.</p>
     {intro}
     <p class="actions">
-      <a class="button" href="/cv/">Read the CV</a>
+      <a class="button accent" href="/cv/">Read the CV</a>
       <a class="button secondary" href="/reports/">Reports</a>
       <a class="button secondary" href="/contact/">Get in touch</a>
     </p>
