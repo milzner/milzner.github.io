@@ -111,14 +111,14 @@ links = [{ label = "Read the paper", url = "https://doi.org/10.1177/146144482513
 title = "Coordinated manipulation during COP26 & COP27"
 summary = "In 5.8 million tweets, we detected 53 coordinated communities and identified 13 as manipulative, combining the open-source tool coorsim (precision 0.76, recall 0.63; Twitter benchmark data) and validated LLM annotation. Coordinated climate denial was rare: most campaigns hijacked the summits' attention for other causes."
 # TODO: add the DOI as `url` once the paper is online.
-links = [{ label = "Read the paper (forthcoming)" }]
+links = [{ label = "Read the paper" }]
 # TODO once public: { label = "Code & data", url = "https://doi.org/10.7910/DVN/S0BIJD" }
 
 [[projects]]
 title = "Multimodality and inauthenticity"
 summary = "I build multiplex coordination networks (multimodal) and assess detected communities by weak indicators of deception, content, motive and orchestration."
 # TODO: add the DOI as `url` once the paper is online.
-links = [{ label = "Read the paper (forthcoming)" }]
+links = [{ label = "Read the paper" }]
 
 # ---------------------------------------------------------------------------
 # Experience
