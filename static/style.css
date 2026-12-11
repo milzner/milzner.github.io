@@ -240,7 +240,7 @@ div.home-image { border: 1px solid var(--line); aspect-ratio: auto; align-self: 
 
 /* Lists: a. b. c. (Are.na) */
 .bullets { margin: 0; padding-left: 1.6em; list-style: lower-alpha; }
-.bullets li { margin-bottom: var(--s2); padding-left: var(--s1); }
+.bullets li { margin-bottom: 0.375rem; padding-left: var(--s1); }
 .bullets li::marker { color: var(--muted); }
 .bullets li:last-child { margin-bottom: 0; }
 
