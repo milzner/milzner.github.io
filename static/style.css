@@ -347,7 +347,8 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
    ========================================================================= */
 @media screen and (max-width: 48rem) {
   main, .site-footer, .site-header .wrap { padding-inline: var(--s5); }
-  nav { gap: var(--s2) var(--s5); }
+  nav { gap: var(--s2) var(--s4); }
+  nav a { font-size: var(--fs-sm); }
   .home { grid-template-columns: 1fr; gap: var(--s6); padding-top: 0; }
   .home-image { width: 14rem; }
   div.home-image { display: none; }

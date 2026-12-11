@@ -230,7 +230,7 @@ def talks(entries: list[dict]) -> str:
 # Page layout
 # --------------------------------------------------------------------------
 
-NAV = [("/reports/", "Reports"), ("/cv/", "CV"), ("/contact/", "Contact")]  # the name links home
+NAV = [("/cv/", "Read the CV"), ("/reports/", "Reports"), ("/contact/", "Get in touch")]  # the name links home
 
 
 def current_nav(path: str) -> str:
