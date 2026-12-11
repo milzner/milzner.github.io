@@ -97,28 +97,26 @@ name = "French"
 level = "A2"
 
 # ---------------------------------------------------------------------------
-# Projects: shown in the industry CV under “Selected projects & findings” (2–3 lines each).
+# Projects: shown in the industry CV under “Selected projects & findings”:
+# status and a short title on the left, a 2–3 line summary on the right.
 # status: published | accepted | ongoing
 # Only show results that are already public (talks, published papers).
 # ---------------------------------------------------------------------------
 
 [[projects]]
-title = "Coordinated campaigns in the TikTok migration debate"
-status = "ongoing"
-venue = "PhD project, single-authored"
+title = "Attributing coordinated manipulation online"
+status = "published"
 summary = """
-On TikTok, imitation is how people participate, so similarity alone proves little. \
-I build multilayer coordination networks (video, text, links), calibrate each layer \
-against its platform baseline, and assess detected communities by weak indicators \
-of deception, content, motive and orchestration.
+Detection is only half the job; the harder question is who is behind a campaign. \
+We developed a model and typology that link a campaign's observable scale, \
+elaborateness and disguise to the resources, stakes and strategies of the actors \
+behind it.
 """
-# TODO: add the DOI as `url` once the paper is online.
-links = [{ label = "Read the paper (forthcoming)" }]
+links = [{ label = "Read the paper", url = "https://doi.org/10.1177/14614448251350100" }]
 
 [[projects]]
-title = "Climate advocacy or manipulation? Coordination during COP26 & COP27"
+title = "Coordinated manipulation during COP26 & COP27"
 status = "accepted"
-venue = "International Journal of Communication"
 summary = """
 In 5.8 million tweets, we detected 53 coordinated communities and identified 13 as \
 manipulative, combining coorsim (precision 0.76, recall 0.63 on Twitter's \
@@ -131,16 +129,16 @@ links = [{ label = "Read the paper (forthcoming)" }]
 # TODO once public: { label = "Code & data", url = "https://doi.org/10.7910/DVN/S0BIJD" }
 
 [[projects]]
-title = "Who is behind a campaign? Attributing coordinated manipulation"
-status = "published"
-venue = "New Media & Society, 2026"
+title = "Multimodality and inauthenticity"
+status = "ongoing"
 summary = """
-Detection is only half the job; the harder question is who is behind a campaign. \
-We developed a model and typology that link a campaign's observable scale, \
-elaborateness and disguise to the resources, stakes and strategies of the actors \
-behind it.
+On TikTok, imitation is how people participate, so similarity alone proves little. \
+I build multilayer coordination networks (video, text, links), calibrate each layer \
+against its platform baseline, and assess detected communities by weak indicators \
+of deception, content, motive and orchestration.
 """
-links = [{ label = "Read the paper", url = "https://doi.org/10.1177/14614448251350100" }]
+# TODO: add the DOI as `url` once the paper is online.
+links = [{ label = "Read the paper (forthcoming)" }]
 
 # ---------------------------------------------------------------------------
 # Experience

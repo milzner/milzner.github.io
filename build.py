@@ -133,7 +133,8 @@ def info(items: list[tuple[str, str]]) -> str:
 
 def entry(when: str, head: str, rest: str = "") -> str:
     """A dated row: date on the left, heading and details on the right."""
-    return f'<div class="entry"><span class="date">{when}</span><div><h3>{head}</h3>{rest}</div></div>'
+    title = f"<h3>{head}</h3>" if head else ""
+    return f'<div class="entry"><span class="date">{when}</span><div>{title}{rest}</div></div>'
 
 
 def mail_link(profile: dict, label: str = "") -> str:
@@ -152,11 +153,10 @@ STATUS_LABEL = {"published": "Published", "accepted": "Accepted", "ongoing": "On
 
 
 def project(p: dict) -> str:
-    """Like an experience entry: status and venue on the left, title and summary on the right."""
-    venue = f'<br>{e(p["venue"])}' if p.get("venue") else ""
-    meta = f'<span class="status status-{p["status"]}">{STATUS_LABEL[p["status"]]}</span>{venue}'
+    """Like an experience entry: status and short title on the left, summary on the right."""
+    meta = f'<span class="status status-{p["status"]}">{STATUS_LABEL[p["status"]]}</span><br>{e(p["title"])}'
     links = f'<p class="links">{link_list(p["links"])}</p>' if p.get("links") else ""
-    return entry(meta, e(p["title"]), f'<p>{e(p["summary"])}</p>{links}')
+    return entry(meta, "", f'<p>{e(p["summary"])}</p>{links}')
 
 
 def project_list(projects: list[dict]) -> str:
