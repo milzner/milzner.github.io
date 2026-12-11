@@ -53,7 +53,6 @@ items = [
   "Network analysis",
   "Multimodal content analysis (text, image, video)",
   "LLM-based annotation & evaluation",
-  "Attribution of influence operations",
 ]
 
 [[skills]]
