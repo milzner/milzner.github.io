@@ -3,5 +3,4 @@ __pycache__/
 .DS_Store
 
 # Licensed fonts (Dinamo EULA §9: not allowed in public repositories)
-fonts/
 static/fonts/
