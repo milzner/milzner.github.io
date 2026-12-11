@@ -237,10 +237,10 @@ div.home-image { border: 1px solid var(--line); aspect-ratio: auto; align-self: 
 .confidence-moderate { border-color: var(--text); color: var(--text); }
 .confidence-low { border-color: var(--muted); color: var(--muted); }
 
-/* Lists: a. b. c. (Are.na) */
-.bullets { margin: 0; padding-left: 1.6em; list-style: lower-alpha; }
+/* Lists: small grey dots */
+.bullets { margin: 0; padding-left: 1.1em; list-style: disc; }
 .bullets li { margin-bottom: 0.375rem; padding-left: var(--s1); }
-.bullets li::marker { color: var(--muted); }
+.bullets li::marker { color: var(--muted); font-size: 0.8em; }
 .bullets li:last-child { margin-bottom: 0; }
 
 .refs { margin: 0; padding-left: var(--s5); }
@@ -381,7 +381,7 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .dated li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s4); }
   .skills { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2) var(--s4); }
   .refs li, .dated li { margin-bottom: var(--s2); }
-  .bullets { padding-left: 1.3em; }
+  .bullets { padding-left: 1em; }
   .bullets li { margin-bottom: var(--s1); }
   a { text-decoration: none; }
 }
