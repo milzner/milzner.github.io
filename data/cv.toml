@@ -176,7 +176,7 @@ end = "present"
 academic = "Methodological support for researchers across the institute: methods consulting, developing a yearly workshop program, and building and maintaining a self-study resource collection covering digitalization research methods, from automated content analysis to ethnography and survey research."
 industry = [
   "Serve as the go-to internal consultant on research methods for ~100 researchers, advising stakeholders across all research groups on analytical approaches",
-  "Run the institute's methods enablement program: assessed training needs and built a curriculum of ~5 workshops a year (~20 participants each), planned and delivered end to end, including sessions with internationally renowned experts",
+  "Run the institute's methods enablement program: assessed training needs and built a curriculum of ~5 workshops a year (~20 participants each), planned and delivered end to end",
   "Built and maintain a self-service knowledge base (R bookdown website): hundreds of curated resources across 6 methods, from automated content analysis to ethnography and survey research",
 ]
 
