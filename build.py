@@ -465,7 +465,7 @@ def home(cv: dict) -> str:
     p = cv["profile"]
     intro = "".join(f"<p>{e(par)}</p>" for par in p["intro"])
     photo = (
-        f'<img class="portrait" src="{escape(p["photo"])}" alt="{escape(p["photo_alt"])}" width="640" height="640">'
+        f'<img class="portrait" src="{escape(p["photo"])}" alt="{escape(p["photo_alt"])}" width="1200" height="1200">'
         if p.get("photo") else ""
     )
     body = f"""

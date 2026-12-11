@@ -9,9 +9,9 @@ name = "Miriam Milzner"
 location = "Berlin, Germany"
 email = "miriam.milzner@gmail.com"
 
-# Portrait on the home page (swap the file in static/img/ when the new photo is ready).
-photo = "/img/portrait.jpg"
-photo_alt = "Portrait of Miriam Milzner"
+# Picture on the home page (also the preview image when the site is shared).
+photo = "/img/illustration.jpg"
+photo_alt = "Illustrated portrait of Miriam Milzner"
 
 # Short headline under the name (home page and CV) and a personal intro in first person.
 headline_home = "PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
