@@ -4,7 +4,7 @@ Personal website and CV of Miriam Milzner: **[milzner.github.io](https://milzner
 
 | Page | For |
 |---|---|
-| [`/`](https://milzner.github.io) | Overview and highlights |
+| [`/`](https://milzner.github.io) | Short introduction |
 | [`/reports/`](https://milzner.github.io/reports/) | Project reports for non-specialist readers |
 | [`/cv/`](https://milzner.github.io/cv/) | CV with two views: concise industry version (default) and full academic version |
 | [`/cv/#academic`](https://milzner.github.io/cv/#academic) | Direct link to the academic view |
@@ -21,6 +21,7 @@ Python standard library: no framework and no `node_modules`.
 
 ```
 data/cv.toml   ─┐
+data/reports/  ─┤
 static/        ─┼─►  build.py  ─►  _site/  ─►  GitHub Pages
                 │     (validates data, renders pages, sitemap)
 ```
@@ -28,7 +29,10 @@ static/        ─┼─►  build.py  ─►  _site/  ─►  GitHub Pages
 - **One source of truth:** a change in `cv.toml` updates the website and both CVs.
 - **Validated:** the build fails on unknown audience tags, malformed dates or missing fields.
 - **Fast and accessible:** semantic HTML, only a few lines of JavaScript (CV view
-  switch, print button; everything is readable without it), system fonts, dark mode, skip link, visible focus states.
+  switch, print button; everything is readable without it), dark mode, skip link, visible focus states.
+- **Font:** set in [ABC Areal](https://abcdinamo.com/typefaces/areal) by Dinamo, self-hosted.
+  Its licence does not allow the font files in a public repository, so they live in a
+  private repository and the deploy workflow copies them into `static/fonts/` (gitignored).
 - **CI/CD:** GitHub Actions builds the site, checks all links with
   [lychee](https://github.com/lycheeverse/lychee) and deploys to GitHub Pages.
 
@@ -40,12 +44,13 @@ pivot path, caveats, implications, and a methods section linking the code. A rep
 `draft = true` is only built for local preview. It is never deployed.
 
 To add a report, copy an existing file in `data/reports/`, change `slug` (this becomes
-the URL `/reports/<slug>/`), and fill in the fields. The overview page `/reports/` and
-the home page pick it up automatically once `draft = false`.
+the URL `/reports/<slug>/`), and fill in the fields. The overview page `/reports/` picks
+it up automatically once `draft = false`.
 
 ## Local development
 
-Requires Python ≥ 3.11.
+Requires Python ≥ 3.11. For the right font locally, put the ABC Areal `.woff2` files in
+`static/fonts/`; without them the site falls back to system fonts.
 
 ```sh
 python3 build.py --serve   # http://localhost:8000 (includes draft reports)

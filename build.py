@@ -7,7 +7,9 @@ Standard library only (Python >= 3.11). Output goes to _site/.
     python3 build.py --serve    # build incl. draft reports and preview on http://localhost:8000
 """
 
+import functools
 import hashlib
+import http.server
 import json
 import shutil
 import sys
@@ -83,9 +85,18 @@ def span(entry: dict) -> str:
     return f"{month(entry['start'])} – {month(entry['end'])}"
 
 
+def plain(text: str) -> str:
+    """Collapse the whitespace of multi-line TOML strings."""
+    return " ".join(str(text).split())
+
+
 def e(text: str) -> str:
-    """Escape and normalise whitespace from multi-line TOML strings."""
-    return escape(" ".join(str(text).split()))
+    """Plain text, escaped for HTML."""
+    return escape(plain(text))
+
+
+def current_job(cv: dict) -> dict:
+    return cv["experience"][0]
 
 
 def authors(text: str) -> str:
@@ -103,7 +114,8 @@ def bullets(items: list[str]) -> str:
 def section(title: str, body: str, id_: str | None = None, cls: str = "") -> str:
     """A content block: mono label on the left, content on the right."""
     anchor = f' id="{id_}"' if id_ else ""
-    return (f'<section class="block {cls}"{anchor}><h2>{escape(title)}</h2>'
+    classes = f"block {cls}".strip()
+    return (f'<section class="{classes}"{anchor}><h2>{escape(title)}</h2>'
             f'<div class="block-body">{body}</div></section>')
 
 
@@ -124,19 +136,13 @@ def entry(when: str, head: str, rest: str = "") -> str:
     return f'<div class="entry"><span class="date">{when}</span><div><h3>{head}</h3>{rest}</div></div>'
 
 
-def links_html(links: list[dict], cls: str = "links") -> str:
-    if not links:
-        return ""
-    items = "".join(f'<li><a href="{escape(l["url"])}">{escape(l["label"])}</a></li>' for l in links)
-    return f'<ul class="{cls}">{items}</ul>'
+def mail_link(profile: dict, label: str = "") -> str:
+    """A mailto link showing the address, or `label` (HTML) if given."""
+    return f'<a href="mailto:{escape(profile["email"])}">{label or escape(profile["email"])}</a>'
 
 
-def mail_link(profile: dict) -> str:
-    return f'<a href="mailto:{escape(profile["email"])}">{escape(profile["email"])}</a>'
-
-
-def link_list(profile: dict) -> str:
-    return " · ".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in profile.get("links", []))
+def link_list(links: list[dict]) -> str:
+    return " · ".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in links)
 
 
 STATUS_LABEL = {"published": "Published", "accepted": "Accepted", "ongoing": "Ongoing"}
@@ -147,14 +153,15 @@ def project_meta(p: dict) -> str:
     return f'<span class="status status-{p["status"]}">{STATUS_LABEL[p["status"]]}</span>{venue}'
 
 
+def project(p: dict) -> str:
+    findings = f' {e(p["findings"])}' if p.get("findings") else ""
+    links = f'<p class="links">{link_list(p["links"])}</p>' if p.get("links") else ""
+    return (f'<article class="work"><p class="work-meta">{project_meta(p)}</p><h3>{e(p["title"])}</h3>'
+            f'<p>{e(p["summary"])}{findings}</p>{links}</article>')
+
+
 def project_list(projects: list[dict]) -> str:
-    items = "".join(
-        f'<article class="work"><p class="work-meta">{project_meta(p)}</p><h3>{e(p["title"])}</h3>'
-        f'<p>{e(p["summary"])}{" " + e(p["findings"]) if p.get("findings") else ""}</p>'
-        f'{links_html(p.get("links", []))}</article>'
-        for p in projects
-    )
-    return f'<div class="works">{items}</div>'
+    return f'<div class="works">{"".join(project(p) for p in projects)}</div>'
 
 
 def publication(pub: dict) -> str:
@@ -171,9 +178,8 @@ def publication(pub: dict) -> str:
 
 
 def publications(pubs: list[dict], numbered: bool = False) -> str:
-    tag = "ol reversed" if numbered else "ul"
-    close = "ol" if numbered else "ul"
-    return f'<{tag} class="refs">{"".join(publication(p) for p in pubs)}</{close}>'
+    items = "".join(publication(p) for p in pubs)
+    return f'<ol reversed class="refs">{items}</ol>' if numbered else f'<ul class="refs">{items}</ul>'
 
 
 def experience(entries: list[dict], audience: str) -> str:
@@ -205,7 +211,7 @@ def skills(groups: list[dict], languages: list[dict]) -> str:
 
 def dated_list(entries: list[dict], detail_key: str) -> str:
     items = "".join(
-        f'<li><span class="date">{escape(month(x["date"]))}</span>'
+        f'<li><span class="date">{month(x["date"])}</span>'
         f'<span><strong>{e(x["title"])}</strong><br><span class="muted">{e(x[detail_key])}</span></span></li>'
         for x in entries
     )
@@ -233,17 +239,12 @@ def talks(entries: list[dict]) -> str:
 NAV = [("/cv/", "CV"), ("/reports/", "Reports"), ("/contact/", "Contact")]  # the name links home
 
 
-def current_nav(path: str) -> str:
-    """The nav entry for a path: the longest matching prefix (so /reports/x/ marks Reports)."""
-    matches = [href for href, _ in NAV if path == href or (href != "/" and path.startswith(href))]
-    return max(matches, key=len) if matches else ""
-
-
 def page(*, path: str, title: str, description: str, body: str, profile: dict,
          jsonld: dict | None = None, noindex: bool = False) -> str:
+    # A nav entry is current for its own page and everything below it (/reports/x/ marks Reports).
     current = ' aria-current="page"'
     nav = "".join(
-        f'<a href="{href}"{current if href == current_nav(path) else ""}>{label}</a>' for href, label in NAV
+        f'<a href="{href}"{current if path.startswith(href) else ""}>{label}</a>' for href, label in NAV
     )
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     year = date.today().year
@@ -318,7 +319,7 @@ CV_SWITCH_JS = """<script>
 
 
 def cv_header(cv: dict) -> str:
-    profile, job = cv["profile"], cv["experience"][0]  # current position
+    profile, job = cv["profile"], current_job(cv)
     tabs = "".join(
         f'<a role="tab" id="tab-{key}" href="#{key}" aria-controls="{key}" '
         f'aria-selected="{"true" if i == 0 else "false"}">{label}</a>'
@@ -327,13 +328,13 @@ def cv_header(cv: dict) -> str:
     return f"""
 <header class="page-header cv-header">
   {page_title("Curriculum Vitae", profile)}
-  <p class="lede">{e(profile["headline_home"])}</p>
+  <p class="lede">{e(profile["headline"])}</p>
   <div class="actions no-print">
     <div class="cv-switch" role="tablist" aria-label="CV version">{tabs}</div>
-    <button type="button" class="secondary" onclick="window.print()">Save as PDF ↓</button>
+    <button type="button" class="button" onclick="window.print()">Save as PDF ↓</button>
   </div>
   {info([("Now", f'{e(job["role"])}, {e(job["org"])}'), ("Location", escape(profile["location"])),
-         ("Email", mail_link(profile)), ("Elsewhere", link_list(profile))])}
+         ("Email", mail_link(profile)), ("Elsewhere", link_list(profile.get("links", [])))])}
 </header>"""
 
 
@@ -415,7 +416,7 @@ def report_page(r: dict, profile: dict) -> str:
     ) + "</ol>"
     draft = '<p class="notice">Draft: not linked from the site and hidden from search engines.</p>' if r.get("draft") else ""
     methods = f"""<p>{e(r["methods"])}</p>
-  <p><a class="button secondary" href="{escape(r["repo"])}">Code, data pipeline &amp; evaluation on GitHub</a></p>
+  <p><a class="button" href="{escape(r["repo"])}">Code, data pipeline &amp; evaluation on GitHub</a></p>
   <p class="muted">{e(r["ethics"])}</p>
   {confidence_legend()}"""
     body = f"""
@@ -429,13 +430,7 @@ def report_page(r: dict, profile: dict) -> str:
          ("Overall confidence", confidence_badge(r["confidence"], "")),
          ("Code & methods", f'<a href="{escape(r["repo"])}">GitHub →</a> · <a href="#methods">Summary</a>')])}
 </header>
-<section class="block bluf">
-  <h2>Bottom line</h2>
-  <div class="block-body">
-    <p class="bluf-text">{e(r["bottom_line"])}</p>
-    {bullets(r["key_findings"])}
-  </div>
-</section>
+{section("Bottom line", f'<p class="bluf-text">{e(r["bottom_line"])}</p>{bullets(r["key_findings"])}', cls="bluf")}
 {section("Scope", f'<p>{e(r["scope"])}</p>')}
 {section("What I found", findings)}
 {section("How I found it", steps)}
@@ -443,8 +438,8 @@ def report_page(r: dict, profile: dict) -> str:
 {section("Implications", bullets(r["implications"]))}
 {section("For technical readers", methods, "methods")}
 </article>"""
-    return page(path=f"/reports/{r['slug']}/", title=f"{' '.join(r['title'].split())}: {profile['name']}",
-                description=" ".join(r["summary"].split()), body=body, profile=profile, noindex=r.get("draft", False))
+    return page(path=f"/reports/{r['slug']}/", title=f"{plain(r['title'])}: {profile['name']}",
+                description=plain(r["summary"]), body=body, profile=profile, noindex=r.get("draft", False))
 
 
 def contact(profile: dict) -> str:
@@ -453,8 +448,8 @@ def contact(profile: dict) -> str:
   {page_title("Contact", profile)}
   <p class="lede">I am happy to talk about research, collaborations and roles in trust &amp; safety, information integrity and data science.</p>
 </header>
-<p class="contact-mail"><a href="mailto:{escape(profile["email"])}">{escape(profile["email"])} <span aria-hidden="true">↗</span></a></p>
-{info([("Based in", escape(profile["location"])), ("Elsewhere", link_list(profile)),
+<p class="contact-mail">{mail_link(profile, escape(profile["email"]) + ' <span aria-hidden="true">↗</span>')}</p>
+{info([("Based in", escape(profile["location"])), ("Elsewhere", link_list(profile.get("links", []))),
        ("CV", '<a href="/cv/">Industry</a> · <a href="/cv/#academic">Academic</a>')])}"""
     return page(path="/contact/", title=f"Contact: {profile['name']}",
                 description=f"How to reach {profile['name']}.", body=body, profile=profile)
@@ -464,7 +459,7 @@ def home(cv: dict) -> str:
     p = cv["profile"]
     intro = "".join(f"<p>{e(par)}</p>" for par in p["intro"])
     photo = (
-        f'<img class="home-image" src="{escape(p["photo"])}" alt="{escape(p["photo_alt"])}" width="1200" height="1200">'
+        f'<img class="home-image" src="{escape(p["photo"])}" alt="{escape(p["photo_alt"])}" width="1200" height="900">'
         if p.get("photo") else '<div class="home-image" aria-hidden="true"></div>'  # keeps the space free
     )
     body = f"""
@@ -472,12 +467,12 @@ def home(cv: dict) -> str:
   <div class="intro">
     <h1 class="visually-hidden">{escape(p["name"])}</h1>
     {intro}
-    <p>I am currently based in {escape(p["location"].split(",")[0])}. Feel free to <a href="mailto:{escape(p["email"])}">get in touch</a>.</p>
+    <p>I am currently based in {escape(p["location"].split(",")[0])}. Feel free to {mail_link(p, "get in touch")}.</p>
   </div>
   {photo}
 </section>
 """
-    job = cv["experience"][0]  # current position
+    job = current_job(cv)
     jsonld = {
         "@context": "https://schema.org",
         "@type": "Person",
@@ -489,7 +484,7 @@ def home(cv: dict) -> str:
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": x["institution"]} for x in cv["education"]],
         "sameAs": [l["url"] for l in p.get("links", [])],
     }
-    return page(path="/", title=p["name"], description=" ".join(p["headline_home"].split()),
+    return page(path="/", title=p["name"], description=plain(p["headline"]),
                 body=body, profile=p, jsonld=jsonld)
 
 
@@ -546,7 +541,7 @@ def cv_page(cv: dict) -> str:
 </article>
 {CV_SWITCH_JS}"""
     return page(path="/cv/", title=f"{p['name']}: CV",
-                description=f"CV of {p['name']}, industry and academic versions. {' '.join(p['headline_home'].split())}",
+                description=f"CV of {p['name']}, industry and academic versions. {plain(p['headline'])}",
                 body=body, profile=p)
 
 
@@ -600,9 +595,6 @@ def build(include_drafts: bool = False) -> None:
 
 
 def serve() -> None:
-    import functools
-    import http.server
-
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=OUT)
     with http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler) as httpd:
         print("Serving on http://localhost:8000 (Ctrl+C to stop)")

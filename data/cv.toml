@@ -9,13 +9,13 @@ name = "Miriam Milzner"
 location = "Berlin, Germany"
 email = "miriam.milzner@gmail.com"
 
-# Picture on the home page: put the file in static/img/ and uncomment.
+# Picture on the home page (4:3): put the file in static/img/ and uncomment.
 # Without one, its column on the right stays empty.
 # photo = "/img/portrait.jpg"
 # photo_alt = "Portrait of Miriam Milzner"
 
-# Short headline (CV and search/preview description) and the home page intro in first person.
-headline_home = "PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
+# Short headline (CV lede and search/preview description) and the home page intro in first person.
+headline = "PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
 
 intro = [
   "I am a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute, studying coordination, manipulation and harm in digital public communication.",
@@ -93,15 +93,13 @@ name = "French"
 level = "A2"
 
 # ---------------------------------------------------------------------------
-# Highlights: shown as cards on the home page and in the industry CV.
+# Projects: shown in the industry CV.
 # status: published | accepted | ongoing
 # Only show results that are already public (talks, published papers).
 # ---------------------------------------------------------------------------
 
 [[projects]]
 title = "Multimodal campaigns in the TikTok migration debate"
-# Short text for the home page card; `summary` (+ `findings`) is used in the CV.
-short = "On TikTok, imitation is how people participate. I build multilayer networks of video, text and link similarity to find coordinated communities and assess how far they amount to manipulation."
 status = "ongoing"
 venue = "PhD project"
 summary = """
@@ -112,12 +110,9 @@ its own platform baseline. Community detection then surfaces coordinated \
 communities, which I assess by summing weak indicators of deception, content, \
 motive and orchestration.
 """
-tags = ["TikTok", "multimodal embeddings", "multilayer networks"]
 
 [[projects]]
 title = "Climate advocacy or manipulation? Coordination during COP26 & COP27"
-# Short text for the home page card; `summary` (+ `findings`) is used in the CV.
-short = "In 5.8 million tweets around two UN climate summits, we found 53 coordinated communities, 13 of them manipulative. Climate denial was rare; most campaigns hijacked the summits' attention for other causes."
 status = "accepted"
 venue = "International Journal of Communication"
 summary = """
@@ -132,14 +127,11 @@ supporters to amplified grassroots, fake news networks and crypto spam. Coordina
 climate denial was rare: most campaigns hijacked the summits' attention for other \
 political causes. Coordination, manipulation and harm do not necessarily coincide.
 """
-tags = ["X/Twitter", "coorsim", "LLM summaries", "triangulation"]
 links = [{ label = "coorsim on GitHub", url = "https://github.com/thieled/coorsim" }]
 # TODO once public: { label = "Code & data", url = "https://doi.org/10.7910/DVN/S0BIJD" }
 
 [[projects]]
 title = "Who is behind a campaign? Attributing coordinated manipulation"
-# Short text for the home page card; `summary` (+ `findings`) is used in the CV.
-short = "Detecting manipulation is only half the job. We propose a model and typology to infer who is behind a campaign from its scale, elaborateness and disguise."
 status = "published"
 venue = "New Media & Society, 2026"
 summary = """
@@ -149,7 +141,6 @@ observable from its hidden characteristics, and present a model and typology tha
 link a campaign's scale, elaborateness and disguise to the resources, stakes and \
 strategies of the actors behind it.
 """
-tags = ["attribution", "influence operations", "typology"]
 links = [{ label = "Read the paper", url = "https://doi.org/10.1177/14614448251350100" }]
 
 # ---------------------------------------------------------------------------
@@ -274,7 +265,7 @@ end = "2019-03"
 
 # ---------------------------------------------------------------------------
 # Publications: status = published | accepted | submitted | wip
-# `featured = true` shows the entry on the home page and the industry CV.
+# `featured = true` shows the entry under Selected publications in the industry CV.
 # ---------------------------------------------------------------------------
 
 [[publications]]

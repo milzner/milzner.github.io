@@ -20,7 +20,7 @@ repo = "https://github.com/milzner/wikipedia-coordination"
 title = "TODO: One-line headline that states the finding"
 subtitle = "TODO: What was investigated, where, and when"
 
-# Shown on the home page card once published (2–3 sentences).
+# Shown in the reports table and as the search/preview description (2–3 sentences).
 summary = """
 TODO: What I looked for on Wikipedia, what I found, and why it matters.
 """
