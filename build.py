@@ -472,7 +472,7 @@ def home(cv: dict) -> str:
   <div class="intro">
     <h1 class="visually-hidden">{escape(p["name"])}</h1>
     {intro}
-    <p>I am based in {escape(p["location"].split(",")[0])}. Write to me at {mail_link(p)}; my code is on {link_list(p)}.</p>
+    <p>I am currently based in {escape(p["location"].split(",")[0])}. Feel free to contact me <a href="mailto:{escape(p["email"])}">here</a>.</p>
   </div>
   {photo}
 </section>
