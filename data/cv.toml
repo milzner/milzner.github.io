@@ -22,7 +22,7 @@ headline = "PhD candidate and research associate studying information integrity 
 intro = [
   "I am a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute. I study information integrity and online harms: how information is spread, amplified and distorted across platforms, and when that causes harm.",
   "In my current projects, I detect coordinated (inauthentic) behavior and manipulation online at scale with multiplex networks and text-as-data methods, and assess what I find with validated LLM annotation and close reading. Finding patterns is only the first step; judging what they mean takes careful, transparent interpretation. Trained as a communication scientist and in computational methods, I bring both together.",
-  "Open science guides how I work: I share code and data openly, build reproducible pipelines and develop open-source tools. At the Weizenbaum Institute, I am active in the working groups on AI and Open Research, where I help strengthen these practices across the institute and keep learning myself.",
+  "How I work matters to me as much as what I find. I build reproducible pipelines, share my code openly and develop open-source tools. Agentic coding with Claude Code is a standard part of my workflow: it lets me iterate quickly while keeping every step transparent and checkable. In the Weizenbaum Institute's working groups on AI and Open Research, I work with colleagues on how to put these practices in place rigorously and at scale across a research institution.",
 ]
 
 [[profile.links]]
