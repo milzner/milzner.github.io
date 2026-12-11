@@ -482,7 +482,7 @@ def home(cv: dict) -> str:
   <div class="intro">
     <h1 class="visually-hidden">{escape(p["name"])}</h1>
     {intro}
-    <p>I'm based in {escape(p["location"].split(",")[0])}. Feel free to {mail_link(p, "get in touch")}.</p>
+    <p>I'm currently based in {escape(p["location"].split(",")[0])}. Feel free to {mail_link(p, "get in touch")}.</p>
   </div>
   {photo}
 </section>
