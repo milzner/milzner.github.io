@@ -76,7 +76,8 @@ items = [
   "Git/GitHub",
   "Quarto",
   "Reproducible research",
-  "AI-assisted programming (Claude Code)",
+  "Agentic coding (Claude Code)",
+  "LLM APIs for annotation pipelines",
 ]
 
 [[languages]]
