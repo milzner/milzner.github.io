@@ -97,9 +97,28 @@ def bullets(items: list[str]) -> str:
 # Components
 # --------------------------------------------------------------------------
 
-def section(title: str, body: str, id_: str | None = None) -> str:
+def section(title: str, body: str, id_: str | None = None, cls: str = "") -> str:
+    """A content block: mono label on the left, content on the right."""
     anchor = f' id="{id_}"' if id_ else ""
-    return f'<section{anchor}><h2>{escape(title)}</h2>{body}</section>'
+    return (f'<section class="block {cls}"{anchor}><h2>{escape(title)}</h2>'
+            f'<div class="block-body">{body}</div></section>')
+
+
+def page_title(title: str, profile: dict) -> str:
+    """Page title as a path: 'Miriam Milzner / Title' (only the name in print)."""
+    return (f'<h1 class="crumb"><a href="/">{escape(profile["name"])}<span class="sep"> /</span></a> '
+            f'<span class="crumb-title">{escape(title)}</span></h1>')
+
+
+def info(items: list[tuple[str, str]]) -> str:
+    """A row of small labelled facts; values are HTML."""
+    cells = "".join(f"<div><dt>{escape(k)}</dt><dd>{v}</dd></div>" for k, v in items)
+    return f'<dl class="info">{cells}</dl>'
+
+
+def entry(when: str, head: str, rest: str = "") -> str:
+    """A dated row: date on the left, heading and details on the right."""
+    return f'<div class="entry"><span class="date">{when}</span><div><h3>{head}</h3>{rest}</div></div>'
 
 
 def links_html(links: list[dict], cls: str = "links") -> str:
@@ -109,9 +128,12 @@ def links_html(links: list[dict], cls: str = "links") -> str:
     return f'<ul class="{cls}">{items}</ul>'
 
 
-def contact_line(profile: dict) -> str:
-    links = [{"label": profile["email"], "url": f"mailto:{profile['email']}"}] + profile.get("links", [])
-    return links_html(links, "contact")
+def mail_link(profile: dict) -> str:
+    return f'<a href="mailto:{escape(profile["email"])}">{escape(profile["email"])}</a>'
+
+
+def link_list(profile: dict) -> str:
+    return " · ".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in profile.get("links", []))
 
 
 STATUS_LABEL = {"published": "Published", "accepted": "Accepted", "ongoing": "Ongoing"}
@@ -122,26 +144,14 @@ def project_meta(p: dict) -> str:
     return f'<span class="status status-{p["status"]}">{STATUS_LABEL[p["status"]]}</span>{venue}'
 
 
-def project_cards(projects: list[dict]) -> str:
-    cards = []
-    for p in projects:
-        tags = "".join(f"<li>{escape(t)}</li>" for t in p.get("tags", []))
-        cards.append(
-            f'<article class="card"><p class="meta">{project_meta(p)}</p><h3>{e(p["title"])}</h3>'
-            f'<p>{e(p.get("short") or p["summary"])}</p>'
-            f'<ul class="tags" aria-label="Topics">{tags}</ul>{links_html(p.get("links", []))}</article>'
-        )
-    return f'<div class="cards">{"".join(cards)}</div>'
-
-
 def project_list(projects: list[dict]) -> str:
     items = "".join(
-        f'<li><strong>{e(p["title"])}</strong> <span class="muted">({STATUS_LABEL[p["status"]].lower()}'
-        f'{", " + e(p["venue"]) if p.get("venue") else ""})</span>. {e(p["summary"])}'
-        f'{" " + e(p["findings"]) if p.get("findings") else ""}</li>'
+        f'<article class="work"><p class="work-meta">{project_meta(p)}</p><h3>{e(p["title"])}</h3>'
+        f'<p>{e(p["summary"])}{" " + e(p["findings"]) if p.get("findings") else ""}</p>'
+        f'{links_html(p.get("links", []))}</article>'
         for p in projects
     )
-    return f'<ul class="bullets">{items}</ul>'
+    return f'<div class="works">{items}</div>'
 
 
 def publication(pub: dict) -> str:
@@ -171,17 +181,13 @@ def experience(entries: list[dict], audience: str) -> str:
             body = bullets(x["industry"])
         else:
             body = f'<p>{e(x["academic"])}</p>' if x.get("academic") else ""
-        rows.append(
-            f'<div class="entry"><div class="entry-head"><h3>{e(x["role"])} · {e(x["org"])}, {e(x["location"])}</h3>'
-            f'<span class="date">{span(x)}</span></div>{unit}{body}</div>'
-        )
+        rows.append(entry(span(x), f'{e(x["role"])} · {e(x["org"])}, {e(x["location"])}', unit + body))
     return "".join(rows)
 
 
 def education(entries: list[dict]) -> str:
     return "".join(
-        f'<div class="entry"><div class="entry-head"><h3>{e(x["degree"])}, {e(x["field"])}</h3>'
-        f'<span class="date">{span(x)}</span></div><p class="muted">{e(x["institution"])}</p></div>'
+        entry(span(x), f'{e(x["degree"])}, {e(x["field"])}', f'<p class="muted">{e(x["institution"])}</p>')
         for x in entries
     )
 
@@ -221,7 +227,7 @@ def talks(entries: list[dict]) -> str:
 # Page layout
 # --------------------------------------------------------------------------
 
-NAV = [("/", "Home"), ("/reports/", "Reports"), ("/cv/", "CV"), ("/contact/", "Contact")]
+NAV = [("/reports/", "Reports"), ("/cv/", "CV"), ("/contact/", "Contact")]  # the name links home
 
 
 def current_nav(path: str) -> str:
@@ -269,8 +275,8 @@ def page(*, path: str, title: str, description: str, body: str, profile: dict,
 {body}
 </main>
 <footer class="site-footer">
-  <p>© {year} {escape(profile["name"])} · Built from a single data file with a small Python generator ·
-  <a href="https://github.com/milzner/milzner.github.io">Source</a></p>
+  <span>© {year} {escape(profile["name"])}</span>
+  <span>Set in ABC Areal · <a href="https://github.com/milzner/milzner.github.io">Source</a></span>
 </footer>
 </body>
 </html>
@@ -309,22 +315,23 @@ CV_SWITCH_JS = """<script>
 </script>"""
 
 
-def cv_header(profile: dict) -> str:
+def cv_header(cv: dict) -> str:
+    profile, job = cv["profile"], cv["experience"][0]  # current position
     tabs = "".join(
         f'<a role="tab" id="tab-{key}" href="#{key}" aria-controls="{key}" '
         f'aria-selected="{"true" if i == 0 else "false"}">{label}</a>'
         for i, (key, label) in enumerate(CV_VIEWS)
     )
     return f"""
-<header class="cv-header">
-  <h1>{escape(profile["name"])}</h1>
-  <p class="headline">{e(profile["headline_home"])}</p>
-  <p class="muted">{escape(profile["location"])}</p>
-  {contact_line(profile)}
+<header class="page-header cv-header">
+  {page_title("Curriculum Vitae", profile)}
+  <p class="lede">{e(profile["headline_home"])}</p>
   <div class="actions no-print">
     <div class="cv-switch" role="tablist" aria-label="CV version">{tabs}</div>
-    <button type="button" class="secondary" onclick="window.print()">Save as PDF</button>
+    <button type="button" class="secondary" onclick="window.print()">Save as PDF ↓</button>
   </div>
+  {info([("Now", f'{e(job["role"])}, {e(job["org"])}'), ("Location", escape(profile["location"])),
+         ("Email", mail_link(profile)), ("Elsewhere", link_list(profile))])}
 </header>"""
 
 
@@ -360,30 +367,36 @@ def load_reports() -> list[dict]:
     return sorted(reports, key=lambda r: r["date"], reverse=True)
 
 
-def confidence_badge(level: str) -> str:
-    return f'<span class="confidence confidence-{level}" title="{escape(CONFIDENCE[level])}">{level.capitalize()} confidence</span>'
+def confidence_badge(level: str, suffix: str = " confidence") -> str:
+    return f'<span class="confidence confidence-{level}" title="{escape(CONFIDENCE[level])}">{level.capitalize()}{suffix}</span>'
 
 
-def report_cards(reports: list[dict]) -> str:
-    def label(r: dict) -> str:
-        return ('<span class="status status-ongoing">Draft</span>' if r.get("draft")
-                else '<span class="status status-published">Report</span>')
-    cards = "".join(
-        f'<article class="card"><p class="meta">{label(r)} · {month(r["date"])}</p>'
-        f'<h3><a href="/reports/{escape(r["slug"])}/">{e(r["title"])}</a></h3><p>{e(r["summary"])}</p></article>'
-        for r in reports
-    )
-    return f'<div class="cards">{cards}</div>'
+def confidence_legend() -> str:
+    pills = "".join(f"<li>{confidence_badge(lvl, '')} {escape(text)}</li>" for lvl, text in CONFIDENCE.items())
+    return f'<ul class="legend" aria-label="Confidence levels">{pills}</ul>'
+
+
+def report_table(reports: list[dict]) -> str:
+    rows = []
+    for r in reports:
+        draft = ' <span class="status status-ongoing">Draft</span>' if r.get("draft") else ""
+        rows.append(
+            f'<tr><td><a href="/reports/{escape(r["slug"])}/">{e(r["title"])}</a>{draft}'
+            f'<span class="muted">{e(r["summary"])}</span></td>'
+            f'<td>{confidence_badge(r["confidence"], "")}</td><td class="date">{month(r["date"])}</td></tr>'
+        )
+    return ('<div class="table-wrap"><table class="index"><thead><tr><th>Report</th><th>Confidence</th>'
+            f'<th>Date</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>{confidence_legend()}')
 
 
 def reports_index(reports: list[dict], profile: dict) -> str:
-    listing = report_cards(reports) if reports else '<p class="muted">The first report is in progress.</p>'
+    listing = report_table(reports) if reports else '<p class="notice">The first report is in progress.</p>'
     body = f"""
-<header class="report-header">
-  <h1>Project reports</h1>
-  <p class="headline">Investigations written for readers outside academia: what I found, how I found it, and how confident I am. Each report links to its code and methods.</p>
+<header class="page-header">
+  {page_title("Reports", profile)}
+  <p class="lede">Investigations written for readers outside academia: what I found, how I found it, and how confident I am. Each report links to its code and methods.</p>
 </header>
-<section>{listing}</section>"""
+{listing}"""
     return page(path="/reports/", title=f"Project reports: {profile['name']}",
                 description=f"Investigation reports by {profile['name']} on coordination and manipulation online.",
                 body=body, profile=profile)
@@ -391,42 +404,42 @@ def reports_index(reports: list[dict], profile: dict) -> str:
 
 def report_page(r: dict, profile: dict) -> str:
     findings = "".join(
-        f'<div class="finding"><div class="entry-head"><h3>{e(f["title"])}</h3>{confidence_badge(f["confidence"])}</div>'
-        f'<p>{e(f["text"])}</p><p class="evidence"><strong>Evidence:</strong> {e(f["evidence"])}</p></div>'
+        f'<div class="finding"><div class="finding-head"><h3>{e(f["title"])}</h3>{confidence_badge(f["confidence"])}</div>'
+        f'<p>{e(f["text"])}</p><p class="evidence">Evidence: {e(f["evidence"])}</p></div>'
         for f in r["findings"]
     )
     steps = '<ol class="steps">' + "".join(
-        f'<li><strong>{e(s["title"])}.</strong> {e(s["text"])}</li>' for s in r["steps"]
+        f'<li><strong>{e(s["title"])}</strong><span>{e(s["text"])}</span></li>' for s in r["steps"]
     ) + "</ol>"
-    legend = "".join(f"<dt>{lvl.capitalize()}</dt><dd>{escape(text)}</dd>" for lvl, text in CONFIDENCE.items())
-    draft = '<p class="draft-banner">Draft: not linked from the site and hidden from search engines.</p>' if r.get("draft") else ""
+    draft = '<p class="notice">Draft: not linked from the site and hidden from search engines.</p>' if r.get("draft") else ""
+    methods = f"""<p>{e(r["methods"])}</p>
+  <p><a class="button secondary" href="{escape(r["repo"])}">Code, data pipeline &amp; evaluation on GitHub</a></p>
+  <p class="muted">{e(r["ethics"])}</p>
+  {confidence_legend()}"""
     body = f"""
 <article class="report">
 {draft}
-<header class="report-header">
-  <p class="meta">Report · {month(r["date"])} · {escape(profile["name"])}</p>
+<header class="page-header report-header">
+  <p class="crumb-parent"><a href="/reports/">Reports /</a></p>
   <h1>{e(r["title"])}</h1>
-  <p class="headline">{e(r["subtitle"])}</p>
-  <p class="report-links"><a href="{escape(r["repo"])}">Code &amp; methods on GitHub →</a> · <a href="#methods">Method summary</a></p>
+  <p class="lede">{e(r["subtitle"])}</p>
+  {info([("Published", month(r["date"])), ("Author", escape(profile["name"])),
+         ("Overall confidence", confidence_badge(r["confidence"], "")),
+         ("Code & methods", f'<a href="{escape(r["repo"])}">GitHub →</a> · <a href="#methods">Summary</a>')])}
 </header>
-<section class="bluf">
+<section class="block bluf">
   <h2>Bottom line</h2>
-  <p>{e(r["bottom_line"])}</p>
-  <p>{confidence_badge(r["confidence"])}</p>
-  {bullets(r["key_findings"])}
+  <div class="block-body">
+    <p class="bluf-text">{e(r["bottom_line"])}</p>
+    {bullets(r["key_findings"])}
+  </div>
 </section>
 {section("Scope", f'<p>{e(r["scope"])}</p>')}
 {section("What I found", findings)}
 {section("How I found it", steps)}
 {section("What this does and does not show", bullets(r["caveats"]))}
 {section("Implications", bullets(r["implications"]))}
-<section class="methods" id="methods">
-  <h2>For technical readers</h2>
-  <p>{e(r["methods"])}</p>
-  <p><a class="button secondary" href="{escape(r["repo"])}">Code, data pipeline &amp; evaluation on GitHub</a></p>
-  <p class="muted">{e(r["ethics"])}</p>
-  <dl class="legend"><dt class="legend-title">Confidence levels</dt>{legend}</dl>
-</section>
+{section("For technical readers", methods, "methods")}
 </article>"""
     return page(path=f"/reports/{r['slug']}/", title=f"{' '.join(r['title'].split())}: {profile['name']}",
                 description=" ".join(r["summary"].split()), body=body, profile=profile, noindex=r.get("draft", False))
@@ -434,20 +447,18 @@ def report_page(r: dict, profile: dict) -> str:
 
 def contact(profile: dict) -> str:
     body = f"""
-<header class="report-header">
-  <h1>Contact</h1>
-  <p class="headline">I am happy to talk about research, collaborations and roles in trust &amp; safety, information integrity and data science.</p>
+<header class="page-header">
+  {page_title("Contact", profile)}
+  <p class="lede">I am happy to talk about research, collaborations and roles in trust &amp; safety, information integrity and data science.</p>
 </header>
-<section>
-  <p class="contact-mail"><a href="mailto:{escape(profile["email"])}">{escape(profile["email"])}</a></p>
-  {links_html(profile.get("links", []), "contact")}
-  <p class="muted">Based in {escape(profile["location"])}.</p>
-</section>"""
+<p class="contact-mail"><a href="mailto:{escape(profile["email"])}">{escape(profile["email"])} <span aria-hidden="true">↗</span></a></p>
+{info([("Based in", escape(profile["location"])), ("Elsewhere", link_list(profile)),
+       ("CV", '<a href="/cv/">Industry</a> · <a href="/cv/#academic">Academic</a>')])}"""
     return page(path="/contact/", title=f"Contact: {profile['name']}",
                 description=f"How to reach {profile['name']}.", body=body, profile=profile)
 
 
-def home(cv: dict, reports: list[dict]) -> str:
+def home(cv: dict) -> str:
     p = cv["profile"]
     intro = "".join(f"<p>{e(par)}</p>" for par in p["intro"])
     photo = (
@@ -460,11 +471,14 @@ def home(cv: dict, reports: list[dict]) -> str:
     <h1 class="visually-hidden">{escape(p["name"])}</h1>
     <p>{escape(p["name"])} is a {e(p["headline_home"])}.</p>
     {intro}
+    <p class="actions">
+      <a class="button" href="/cv/">Read the CV</a>
+      <a class="button secondary" href="/reports/">Reports</a>
+      <a class="button secondary" href="/contact/">Get in touch</a>
+    </p>
   </div>
   {photo}
 </section>
-{section("Highlights", project_cards(for_audience(cv["projects"], "industry")), "work")}
-{section("Reports", report_cards(reports), "reports") if reports else ""}
 """
     job = cv["experience"][0]  # current position
     jsonld = {
@@ -507,8 +521,7 @@ def cv_academic(cv: dict) -> str:
     progress = [x for x in pubs if x["status"] in {"submitted", "wip"}]
     exp = for_audience(cv["experience"], a)
     teaching = "".join(
-        f'<div class="entry"><div class="entry-head"><h3>{e(t["title"])}</h3><span class="date">{e(t["date"])}</span></div>'
-        f'<p class="muted">{e(t["details"])}</p></div>' for t in cv["teaching"]
+        entry(e(t["date"]), e(t["title"]), f'<p class="muted">{e(t["details"])}</p>') for t in cv["teaching"]
     )
     return f"""
 {section("Education", education(cv["education"]))}
@@ -532,7 +545,7 @@ def cv_page(cv: dict) -> str:
     )
     body = f"""
 <article class="cv">
-{cv_header(p)}
+{cv_header(cv)}
 {panels}
 </article>
 {CV_SWITCH_JS}"""
@@ -560,7 +573,7 @@ def build(include_drafts: bool = False) -> None:
     published = [r for r in reports if not r.get("draft")]
 
     pages = {
-        "index.html": home(cv, published),
+        "index.html": home(cv),
         "cv/index.html": cv_page(cv),
         "contact/index.html": contact(cv["profile"]),
     }
