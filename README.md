@@ -43,9 +43,10 @@ each. They follow a fixed structure: bottom line, findings with evidence and con
 pivot path, caveats, implications, and a methods section linking the code. A report with
 `draft = true` is only built for local preview. It is never deployed.
 
-To add a report, copy an existing file in `data/reports/`, change `slug` (this becomes
-the URL `/reports/<slug>/`), and fill in the fields. The overview page `/reports/` picks
-it up automatically once `draft = false`.
+To add a report, create `data/reports/<slug>.toml` (the slug becomes the URL
+`/reports/<slug>/`) with the keys `load_reports()` in `build.py` requires. A filled-in
+example with comments is in the git history: `git show cb73d71:data/reports/wikipedia-coordination.toml`.
+The overview page `/reports/` picks it up automatically once `draft = false`.
 
 ## Local development
 
