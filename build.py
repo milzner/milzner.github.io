@@ -60,7 +60,7 @@ def validate(cv: dict) -> None:
     for i, exp in enumerate(cv.get("experience", [])):
         aud = exp.get("audience", AUDIENCES)
         if "industry" in aud and "industry" not in exp:
-            errors.append(f"experience[{i}] ({exp['org']}): shown in industry CV but has no `industry` key")
+            errors.append(f"experience[{i}] ({exp.get('org', exp['role'])}): shown in industry CV but has no `industry` key")
     if errors:
         raise DataError("Invalid data/cv.toml:\n  " + "\n  ".join(errors))
 
@@ -193,8 +193,9 @@ def experience(entries: list[dict], audience: str) -> str:
             body = bullets(x["industry"]) if x["industry"] else ""  # `industry = []`: title only
         else:
             body = f'<p>{e(x["academic"])}</p>' if x.get("academic") else ""
-        place = f', {e(x["location"])}' if x.get("location") else ""
-        rows.append(entry(span(x), f'{e(x["role"])} · {e(x["org"])}{place}', unit + body))
+        where = ", ".join(e(x[k]) for k in ("org", "location") if x.get(k))
+        head = f'{e(x["role"])} · {where}' if where else e(x["role"])
+        rows.append(entry(span(x), head, unit + body))
     return "".join(rows)
 
 

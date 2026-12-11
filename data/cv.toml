@@ -186,7 +186,6 @@ audience = ["academic"]
 # Industry CV: all student jobs and the internship in one entry.
 [[experience]]
 role = "Student Assistant & Academic Intern"
-org = "Research institutes, university and political foundation"
 unit = "Weizenbaum Institute, Berlin · Heinrich Böll Foundation, Berlin · Haifa Centre for German and European Studies, Israel · Friedrich Schiller University Jena"
 start = "2018-11"
 end = "2023-01"
