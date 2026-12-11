@@ -172,30 +172,30 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
 /* =========================================================================
    Home: intro left, portrait right edge
    ========================================================================= */
-/* Text takes the remaining width, the portrait a fixed share at the right edge. */
+/* Text at the size Areal is drawn for (short lines, tight leading);
+   the picture takes the remaining width at 4:3, about as tall as the text. */
 .home {
-  display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 32vw, 28rem);
+  display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
   align-items: stretch;
-  gap: var(--s7);
+  gap: var(--s8);
   padding-top: var(--s7);
 }
-/* Text block as tall as the portrait: buttons sit on its bottom edge */
+/* Text block as tall as the picture: buttons sit on its bottom edge */
 .home .intro {
   display: flex; flex-direction: column;
-  font-size: clamp(var(--fs-md), 1.45vw, 1.3125rem); line-height: 1.3;
+  font-size: 1.125rem; line-height: 1.3;
 }
 .home .intro p { margin-bottom: 1em; }
-/* First line flush with the top edge of the portrait */
+/* First line flush with the top edge of the picture */
 .home .intro > p:first-of-type { margin-top: -0.32em; }
 @supports (text-box: trim-start cap alphabetic) {
   .home .intro > p:first-of-type { margin-top: 0; text-box: trim-start cap alphabetic; }
 }
 .home .intro .actions { margin: auto 0 0; padding-top: var(--s5); }
 .home .button { font-size: var(--fs-md); padding: var(--s1) var(--s4); }
-.home-image { align-self: center; }
+.home-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; align-self: start; }
 /* Placeholder until there is a photo: an outline of the picture's size */
-div.home-image { aspect-ratio: 1 / 1; border: 1px solid var(--line); }
-.home-image { width: 100%; height: auto; display: block; }
+div.home-image { border: 1px solid var(--line); aspect-ratio: auto; align-self: stretch; }
 
 
 /* =========================================================================
