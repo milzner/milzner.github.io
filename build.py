@@ -164,20 +164,19 @@ def project_list(projects: list[dict]) -> str:
 
 
 def publication(pub: dict) -> str:
-    """APA-style entry: authors (year). Title. Venue, details. DOI (missing parts are left out)."""
+    """Year on the left; title, then authors and source in grey."""
     details = f', {e(pub["details"])}' if pub.get("details") else ""
-    parts = [
-        f'{authors(pub["authors"])} ({e(pub["year"])}).',
-        f'{e(pub["title"])}.',
-        f'<em>{e(pub["venue"])}</em>{details}.' if pub.get("venue") else "",
+    source = [
+        authors(pub["authors"]),
+        f'<em>{e(pub["venue"])}</em>{details}' if pub.get("venue") else "",
+        e(pub["note"]) if pub.get("note") else "",
         f'<a href="https://doi.org/{escape(pub["doi"])}">doi:{escape(pub["doi"])}</a>' if pub.get("doi") else "",
     ]
-    return f'<li>{" ".join(x for x in parts if x)}</li>'
+    return entry(e(pub["year"]), e(pub["title"]), f'<p class="muted">{" · ".join(x for x in source if x)}</p>')
 
 
-def publications(pubs: list[dict], numbered: bool = False) -> str:
-    items = "".join(publication(p) for p in pubs)
-    return f'<ol reversed class="refs">{items}</ol>' if numbered else f'<ul class="refs">{items}</ul>'
+def publications(pubs: list[dict]) -> str:
+    return f'<div class="list">{"".join(publication(p) for p in pubs)}</div>'
 
 
 def experience(entries: list[dict], audience: str) -> str:
@@ -218,26 +217,28 @@ def service(entries: list[dict]) -> str:
 
 
 def dated_list(entries: list[dict], detail_key: str) -> str:
-    items = "".join(
-        f'<li><span class="date">{month(x["date"])}</span>'
-        f'<span><strong>{e(x["title"])}</strong><br><span class="muted">{e(x[detail_key])}</span></span></li>'
-        for x in entries
+    rows = "".join(
+        entry(month(x["date"]), e(x["title"]), f'<p class="muted">{e(x[detail_key])}</p>') for x in entries
     )
-    return f'<ul class="dated">{items}</ul>'
+    return f'<div class="list">{rows}</div>'
 
 
-ROLE_LABEL = {"presenting": "Presenting author", "co-author": "Co-author", "chair": "Panel chair"}
+ROLE_LABEL = {"presenting": "Presenting author", "co-author": "Co-author"}
 
 
 def talks(entries: list[dict]) -> str:
-    items = []
+    """Presentations: date on the left; title, then role, event and co-authors in grey."""
+    rows = []
     for t in entries:
-        with_ = f' (with {e(t["with"])})' if t.get("with") else ""
-        items.append(
-            f'<li>{e(t["title"])}. <em>{ROLE_LABEL[t["role"]]}</em>, {e(t["event"])}, '
-            f'{month(t["date"])}{with_}.</li>'
-        )
-    return f'<ol reversed class="refs">{"".join(items)}</ol>'
+        with_ = f' · with {e(t["with"])}' if t.get("with") else ""
+        rows.append(entry(month(t["date"]), e(t["title"]),
+                          f'<p class="muted">{ROLE_LABEL[t["role"]]} · {e(t["event"])}{with_}</p>'))
+    return f'<div class="list">{"".join(rows)}</div>'
+
+
+def panels(entries: list[dict]) -> str:
+    rows = "".join(entry(month(t["date"]), e(t["title"]), f'<p class="muted">{e(t["event"])}</p>') for t in entries)
+    return f'<div class="list">{rows}</div>'
 
 
 # --------------------------------------------------------------------------
@@ -506,13 +507,13 @@ def cv_industry(cv: dict) -> str:
     a = "industry"
     pubs = cv["publications"]
     n_peer = sum(1 for x in pubs if x["status"] in {"published", "accepted"})
-    n_talks = len(cv["talks"])
+    n_talks = sum(1 for t in cv["talks"] if t["role"] != "chair")
     more = (f'<p class="muted more">{n_peer} peer-reviewed articles · {n_talks} conference talks · '
             '<a href="#academic">full list in the academic CV</a></p>')
     return f"""
 {section("Experience", experience(for_audience(cv["experience"], a), a))}
 {section("Selected projects & findings", project_list(for_audience(cv["projects"], a)) + more)}
-{section("Skills", skills(cv["skills"], cv["languages"]))}
+{section("Skills", skills(for_audience(cv["skills"], a), cv["languages"]))}
 {section("Education", education(for_audience(cv["education"], a)))}
 {section("Leadership & service", service(for_audience(cv["service"], a)))}"""
 
@@ -529,14 +530,15 @@ def cv_academic(cv: dict) -> str:
     return f"""
 {section("Education", education(for_audience(cv["education"], a)))}
 {section("Positions", experience(exp, a))}
-{section("Publications", publications(published, numbered=True), "publications")}
-{section("Work in progress", publications(progress, numbered=True))}
-{section("Conference and workshop presentations", talks(cv["talks"]), "talks")}
+{section("Publications", publications(published), "publications")}
+{section("Work in progress", publications(progress))}
+{section("Conference and workshop presentations", talks([t for t in cv["talks"] if t["role"] != "chair"]), "talks")}
+{section("Panels chaired", panels([t for t in cv["talks"] if t["role"] == "chair"]))}
 {section("Teaching", teaching)}
 {section("Training", dated_list(cv["training"], "details"))}
 {section("Academic community", service(for_audience(cv["service"], a)))}
 {section("Transfer", dated_list(cv["transfer"], "kind"))}
-{section("Skills", skills(cv["skills"], cv["languages"]))}"""
+{section("Skills", skills(for_audience(cv["skills"], a), cv["languages"]))}"""
 
 
 def cv_page(cv: dict) -> str:

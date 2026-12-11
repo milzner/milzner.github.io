@@ -41,11 +41,12 @@ url = "https://github.com/milzner"
 # url = "https://orcid.org/..."
 
 # ---------------------------------------------------------------------------
-# Skills: industry CV after experience and highlights; academic CV at the end.
+# Skills: groups without `audience` appear in both CVs (industry: after projects; academic: at the end).
 # ---------------------------------------------------------------------------
 
 [[skills]]
 group = "Detection & analysis"
+audience = ["industry"]
 items = [
   "Coordinated inauthentic behavior detection",
   "Network analysis",
@@ -70,10 +71,36 @@ items = [
 
 [[skills]]
 group = "Workflow"
+audience = ["industry"]
 items = [
   "Git/GitHub",
   "Quarto",
   "Reproducible research",
+  "Agentic coding (Claude Code)",
+  "LLM annotation pipelines (OpenAI API, local models via Ollama)",
+]
+
+[[skills]]
+group = "Methods"
+audience = ["academic"]
+items = [
+  "Computational social science",
+  "Network analysis (multiplex networks, community detection)",
+  "Natural language processing and automated text analysis",
+  "Multimodal content analysis (text, image, video)",
+  "LLM-based annotation and validation",
+  "Qualitative triangulation and close reading",
+  "Systematic literature reviews",
+]
+
+[[skills]]
+group = "Open science"
+audience = ["academic"]
+items = [
+  "Reproducible research pipelines",
+  "Open-source software development (coorsim)",
+  "Git/GitHub",
+  "Quarto",
   "Agentic coding (Claude Code)",
   "LLM annotation pipelines (OpenAI API, local models via Ollama)",
 ]
@@ -184,7 +211,7 @@ audience = ["academic"]
 
 [[service]]
 role = "Memberships"
-text = "International Communication Association (ICA); German Communication Association (DGPuK) and European Communication Research and Education Association (ECREA) via the Weizenbaum Institute"
+text = "International Communication Association (ICA); German Communication Association (DGPuK) and European Communication Research and Education Association (ECREA) via Freie Universität Berlin"
 audience = ["academic"]
 
 # ---------------------------------------------------------------------------
@@ -296,7 +323,7 @@ status = "wip"
 year = "in prep."
 authors = "Lind, F., Milzner, M., Thiele, D., & Heft, A."
 title = "Bridging Languages and Platforms: Building a Valid Keyword-Based Dictionary for Comparative Research"
-venue = "planned: Convergence"
+note = "Planned for Convergence"
 
 # ---------------------------------------------------------------------------
 # Talks (academic CV only; industry CV shows a count)

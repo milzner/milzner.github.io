@@ -243,10 +243,6 @@ div.home-image { border: 1px solid var(--line); aspect-ratio: auto; align-self: 
 .bullets li::marker { color: var(--muted); }
 .bullets li:last-child { margin-bottom: 0; }
 
-.refs { margin: 0; padding-left: var(--s5); }
-ul.refs { list-style: none; padding-left: 0; }
-.refs li { margin-bottom: var(--s4); }
-.refs li::marker { color: var(--muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
 
 
 /* Dated rows: date left in mono, details right */
@@ -262,8 +258,9 @@ td.date { white-space: nowrap; }
 .entry .muted { margin: var(--s1) 0 var(--s3); }
 .entry .bullets { margin-top: var(--s3); }
 
-.dated { list-style: none; margin: 0; padding: 0; }
-.dated li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s5); margin-bottom: var(--s4); }
+/* Long lists (publications, talks, training): entries with less vertical padding */
+.list .entry { padding-block: var(--s3); }
+.list .entry .muted { margin: var(--s1) 0 0; }
 
 /* Work (CV highlights) */
 /* Projects use the entry layout: short title in the date column */
@@ -358,7 +355,7 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .block { grid-template-columns: 1fr; gap: var(--s4); }
   .bluf.block { padding: var(--s5); }
-  .entry, .dated li, .skills { grid-template-columns: 1fr; gap: var(--s1); }
+  .entry, .skills { grid-template-columns: 1fr; gap: var(--s1); }
   .skills dd { margin-bottom: var(--s3); }
   .contact-mail a { border-radius: 20px; }
 }
@@ -382,12 +379,11 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .lede { margin-top: var(--s3); }
   .page-header .info { margin-top: var(--s5); }
   .block h2 { break-after: avoid; }
-  .refs li, .dated li, .works .entry, .bullets li { break-inside: avoid; }
+  .list .entry, .works .entry, .bullets li { break-inside: avoid; }
   .entry h3, .entry .muted { break-after: avoid; }
   .entry { padding-block: var(--s2); grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s1) var(--s4); }
-  .dated li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s4); }
   .skills { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2) var(--s4); }
-  .refs li, .dated li { margin-bottom: var(--s2); }
+  .list .entry { padding-block: var(--s2); }
   .bullets { padding-left: 1.3em; }
   .bullets li { margin-bottom: var(--s1); }
   a { text-decoration: none; }
