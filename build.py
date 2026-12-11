@@ -408,7 +408,6 @@ def reports_index(reports: list[dict], profile: dict) -> str:
     body = f"""
 <header class="page-header">
   {page_title("Reports", profile)}
-  <p class="lede">Investigations written for readers outside academia: what I found, how I found it, and how confident I am. Each report links to its code and methods.</p>
 </header>
 {listing}"""
     return page(path="/reports/", title=f"Project reports: {profile['name']}",
