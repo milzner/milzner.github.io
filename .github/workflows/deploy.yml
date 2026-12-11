@@ -19,6 +19,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Web fonts (ABC Areal, Dinamo) live in a private repo: their license forbids
+      # public repositories. Read-only deploy key; the fonts end up only in the built site.
+      - name: Fetch licensed fonts
+        uses: actions/checkout@v4
+        with:
+          repository: milzner/fonts
+          ssh-key: ${{ secrets.FONTS_DEPLOY_KEY }}
+          path: .fonts-repo
+
+      - name: Add fonts to static files
+        run: mkdir -p static/fonts && cp .fonts-repo/*.woff2 static/fonts/
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

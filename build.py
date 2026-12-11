@@ -455,15 +455,13 @@ def home(cv: dict, reports: list[dict]) -> str:
         if p.get("photo") else ""
     )
     body = f"""
-<section class="hero">
-  {photo}
-  <div>
-    <h1>{escape(p["name"])}</h1>
-    <p class="headline">{e(p["headline_home"])}</p>
+<section class="home">
+  <div class="intro">
+    <h1 class="visually-hidden">{escape(p["name"])}</h1>
+    <p>{escape(p["name"])} is a {e(p["headline_home"])}.</p>
+    {intro}
   </div>
-</section>
-<section class="intro">
-  {intro}
+  {photo}
 </section>
 {section("Highlights", project_cards(for_audience(cv["projects"], "industry")), "work")}
 {section("Reports", report_cards(reports), "reports") if reports else ""}

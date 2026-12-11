@@ -1,4 +1,14 @@
 /* =========================================================================
+   Fonts: ABC Areal by Dinamo, self-hosted (licensed; files are not in the repo)
+   ========================================================================= */
+@font-face { font-family: "ABC Areal"; src: url("/fonts/ABCAreal-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "ABC Areal"; src: url("/fonts/ABCAreal-RegularItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "ABC Areal"; src: url("/fonts/ABCAreal-Medium.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "ABC Areal"; src: url("/fonts/ABCAreal-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "ABC Areal Mono"; src: url("/fonts/ABCArealMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "ABC Areal Mono"; src: url("/fonts/ABCArealMono-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* =========================================================================
    Design tokens
    Every size and spacing value below comes from these scales.
    ========================================================================= */
@@ -16,7 +26,8 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.04);
 
   /* Type: five sizes */
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "ABC Areal", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "ABC Areal Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --fs-xs: 0.8125rem;                    /* labels, meta, tags, dates, footer */
   --fs-sm: 0.9375rem;                    /* navigation, buttons, secondary text */
   --fs-md: 1.0625rem;                    /* all body text, card text, h3 */
@@ -36,7 +47,8 @@
 
   --radius: 14px;
   --pill: 999px;
-  --measure: 46rem;
+  --measure: 46rem;                      /* text column */
+  --wide: 80rem;                         /* page width: header, home, footer */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -92,14 +104,20 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .skip:focus { left: var(--s2); }
 
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
 /* =========================================================================
    Layout
    ========================================================================= */
 main, .site-footer, .site-header .wrap {
-  max-width: var(--measure);
+  max-width: var(--wide);
   margin-inline: auto;
   padding-inline: var(--s5);
 }
+main > * { max-width: var(--measure); }   /* text stays readable on wide pages */
 
 main { padding-top: var(--s7); padding-bottom: var(--s7); }
 main section { margin-top: var(--s7); }
@@ -108,18 +126,19 @@ main > :first-child { margin-top: 0; }   /* every page starts at the same height
 .site-header {
   position: sticky; top: 0; z-index: 5;
   background: var(--header-bg);
-  border-bottom: 1px solid var(--line);
 }
 .site-header .wrap {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: var(--s3) var(--s5);
-  padding-block: var(--s4);
+  padding-block: var(--s6);
 }
-.brand { font-weight: 600; color: var(--text); text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
-nav a { font-size: var(--fs-sm); color: var(--muted); text-decoration: none; }
-nav a:hover, nav a[aria-current="page"] { color: var(--text); }
-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.4em; }
+.brand, nav a {
+  font: 700 var(--fs-md) / 1.2 var(--font-mono);
+  text-transform: uppercase; letter-spacing: 0.02em;
+  color: var(--text); text-decoration: none;
+}
+nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s7); }
+nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }
 
 .site-footer {
   padding-block: var(--s6) var(--s7);
@@ -137,19 +156,22 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 }
 
 /* =========================================================================
-   Home
+   Home: intro text left, portrait right
    ========================================================================= */
-.hero { display: flex; align-items: center; gap: var(--s6); }
-.portrait {
-  width: 8.5rem; height: 8.5rem; flex: none;
-  border-radius: 50%; object-fit: cover;
-  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line);
+main > .home { max-width: none; }
+.home {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: start;
+  gap: var(--s7);
+  padding-top: var(--s7);
 }
-.intro { margin-top: var(--s7); }
+.home .intro { max-width: 29rem; line-height: 1.3; }
+.home .intro p { margin-bottom: 1.3em; }
+.portrait { width: min(100%, 18rem); height: auto; display: block; }
 
-@media (max-width: 36rem) {
-  .hero { flex-direction: column; align-items: flex-start; gap: var(--s5); }
-  .portrait { width: 6.5rem; height: 6.5rem; }
+@media (max-width: 48rem) {
+  .home { grid-template-columns: 1fr; gap: var(--s6); padding-top: 0; }
+  .portrait { width: 12rem; }
+  nav { gap: var(--s2) var(--s5); }
 }
 
 /* =========================================================================
