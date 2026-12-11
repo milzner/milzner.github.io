@@ -251,7 +251,8 @@ ul.refs { list-style: none; padding-left: 0; }
 
 
 /* Dated rows: date left in mono, details right */
-.date, .skills dt { font: 400 var(--fs-xs) / 1.6 var(--font-mono); color: var(--muted); white-space: nowrap; }
+.date, .skills dt { font: 400 var(--fs-xs) / 1.6 var(--font-mono); color: var(--muted); }
+td.date { white-space: nowrap; }
 .entry {
   display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s1) var(--s5);
   padding-block: var(--s5); border-top: 1px solid var(--line);
@@ -266,8 +267,7 @@ ul.refs { list-style: none; padding-left: 0; }
 .dated li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s5); margin-bottom: var(--s4); }
 
 /* Work (CV highlights) */
-/* Projects use the entry layout; status and venue wrap in the date column */
-.works .date { white-space: normal; }
+/* Projects use the entry layout: status and short title in the date column */
 .works .status { margin-bottom: var(--s1); }
 .works .entry h3 { margin-bottom: var(--s1); }
 .works .entry p { margin: 0; }
@@ -380,7 +380,6 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .block h2 { break-after: avoid; }
   .refs li, .dated li, .works .entry, .bullets li { break-inside: avoid; }
   .entry h3, .entry .muted { break-after: avoid; }
-  .date, .skills dt { white-space: normal; }
   .entry { padding-block: var(--s2); grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s1) var(--s4); }
   .dated li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s4); }
   .skills { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2) var(--s4); }

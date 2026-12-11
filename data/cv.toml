@@ -220,17 +220,22 @@ end = "2019-03"
 audience = ["academic"]
 
 # ---------------------------------------------------------------------------
-# Leadership & service: industry CV shows the bullets; academic CV lists it
-# under "Academic Community".
+# Leadership & service (academic CV: "Academic community"): role and optional
+# dates on the left, text on the right.
 # ---------------------------------------------------------------------------
 
 [[service]]
-text = "Doctoral Representative, Weizenbaum Institute (May 2026 – Oct 2027): co-designed and ran the Doctoral Researcher Survey 2026; work with the board on behalf of all doctoral researchers"
+role = "Doctoral Representative"
+start = "2026-05"
+end = "2027-10"
+text = "Weizenbaum Institute: co-designed and ran the Doctoral Researcher Survey 2026; work with the board on behalf of all doctoral researchers"
 
 [[service]]
-text = "Peer reviewer for Q1 journals (Information, Communication & Society; Communication Methods and Measures; PLOS One), assuring methodological rigor before publication"
+role = "Peer reviewer"
+text = "Q1 journals (Information, Communication & Society; Communication Methods and Measures; PLOS One), assuring methodological rigor before publication"
 
 [[service]]
+role = "Working groups"
 text = "Member of the institute's working groups on AI, Open Research and Career Development"
 audience = ["academic"]
 

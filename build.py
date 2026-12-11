@@ -210,6 +210,14 @@ def skills(groups: list[dict], languages: list[dict]) -> str:
     return f'<dl class="skills">{rows}<dt>Languages</dt><dd>{langs}</dd></dl>'
 
 
+def service(entries: list[dict]) -> str:
+    """Role (and dates) on the left, what it involves on the right."""
+    return "".join(
+        entry(e(x["role"]) + (f"<br>{span(x)}" if x.get("start") else ""), "", f'<p>{e(x["text"])}</p>')
+        for x in entries
+    )
+
+
 def dated_list(entries: list[dict], detail_key: str) -> str:
     items = "".join(
         f'<li><span class="date">{month(x["date"])}</span>'
@@ -503,7 +511,7 @@ def cv_industry(cv: dict) -> str:
 {section("Selected projects & findings", project_list(for_audience(cv["projects"], a)) + more)}
 {section("Skills", skills(cv["skills"], cv["languages"]))}
 {section("Education", education(for_audience(cv["education"], a)))}
-{section("Leadership & service", bullets([s["text"] for s in for_audience(cv["service"], a)]))}"""
+{section("Leadership & service", service(for_audience(cv["service"], a)))}"""
 
 
 def cv_academic(cv: dict) -> str:
@@ -524,7 +532,7 @@ def cv_academic(cv: dict) -> str:
 {section("Transfer", dated_list(cv["transfer"], "kind"))}
 {section("Teaching", teaching)}
 {section("Training", dated_list(cv["training"], "details"))}
-{section("Academic community", bullets([s["text"] for s in for_audience(cv["service"], a)]))}
+{section("Academic community", service(for_audience(cv["service"], a)))}
 {section("Skills", skills(cv["skills"], cv["languages"]))}"""
 
 
