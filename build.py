@@ -259,7 +259,7 @@ def page(*, path: str, title: str, description: str, body: str, profile: dict,
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{SITE_URL}{path}">
-{f'<meta property="og:image" content="{SITE_URL}{escape(profile["photo"])}">' if profile.get("photo") else ""}
+{f'<meta property="og:image" content="{SITE_URL}{escape(profile["share_image"])}">' if profile.get("share_image") else ""}
 <meta name="color-scheme" content="light dark">
 {'<meta name="robots" content="noindex">' if noindex else ""}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -465,7 +465,7 @@ def home(cv: dict) -> str:
     p = cv["profile"]
     intro = "".join(f"<p>{e(par)}</p>" for par in p["intro"])
     photo = (
-        f'<img class="portrait" src="{escape(p["photo"])}" alt="{escape(p["photo_alt"])}" width="1200" height="1200">'
+        f'<img class="home-image" src="{escape(p["photo"])}" alt="{escape(p["photo_alt"])}" width="1200" height="1200">'
         if p.get("photo") else ""
     )
     body = f"""
@@ -488,7 +488,6 @@ def home(cv: dict) -> str:
         "@type": "Person",
         "name": p["name"],
         "url": SITE_URL,
-        "image": f"{SITE_URL}{p['photo']}" if p.get("photo") else None,
         "email": f"mailto:{p['email']}",
         "jobTitle": job["role"],
         "worksFor": {"@type": "Organization", "name": job["org"]},

@@ -194,8 +194,8 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
 }
 .home .intro .actions { margin: auto 0 0; padding-top: var(--s5); }
 .home .button { font-size: var(--fs-md); padding: var(--s1) var(--s4); }
-.portrait { align-self: start; }
-.portrait { width: 100%; height: auto; display: block; }
+.home-image { align-self: start; }
+.home-image { width: 100%; height: auto; display: block; }
 
 
 /* =========================================================================
@@ -349,7 +349,7 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   main, .site-footer, .site-header .wrap { padding-inline: var(--s5); }
   nav { gap: var(--s2) var(--s5); }
   .home { grid-template-columns: 1fr; gap: var(--s6); padding-top: 0; }
-  .portrait { width: 14rem; }
+  .home-image { width: 14rem; }
   .home .intro > p:first-of-type { margin-top: 0; }
   .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .block { grid-template-columns: 1fr; gap: var(--s4); }

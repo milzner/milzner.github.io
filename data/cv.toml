@@ -9,9 +9,10 @@ name = "Miriam Milzner"
 location = "Berlin, Germany"
 email = "miriam.milzner@gmail.com"
 
-# Picture on the home page (also the preview image when the site is shared).
-photo = "/img/illustration.jpg"
-photo_alt = "Illustrated portrait of Miriam Milzner"
+# Picture on the home page, and the image shown when the site is shared (social media can't show SVG).
+photo = "/img/network.svg"
+photo_alt = "Network diagram: a cluster of coordinated accounts highlighted in blue"
+share_image = "/img/og.png"
 
 # Short headline (CV and search/preview description) and the home page intro in first person.
 headline_home = "PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
