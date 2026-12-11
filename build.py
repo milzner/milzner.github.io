@@ -528,14 +528,14 @@ def cv_academic(cv: dict) -> str:
     )
     return f"""
 {section("Education", education(for_audience(cv["education"], a)))}
-{section("Experience", experience(exp, a))}
+{section("Positions", experience(exp, a))}
 {section("Publications", publications(published, numbered=True), "publications")}
 {section("Work in progress", publications(progress, numbered=True))}
 {section("Conference and workshop presentations", talks(cv["talks"]), "talks")}
-{section("Transfer", dated_list(cv["transfer"], "kind"))}
 {section("Teaching", teaching)}
 {section("Training", dated_list(cv["training"], "details"))}
 {section("Academic community", service(for_audience(cv["service"], a)))}
+{section("Transfer", dated_list(cv["transfer"], "kind"))}
 {section("Skills", skills(cv["skills"], cv["languages"]))}"""
 
 

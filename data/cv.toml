@@ -131,6 +131,7 @@ role = "Research Associate"
 unit = "Research group “Dynamics of Digital Mobilization”"
 start = "2023-01"
 end = "present"
+academic = "Research on coordinated manipulation in digital public communication: detecting and characterizing coordinated campaigns across platforms with multiplex networks, natural language processing and validated LLM annotation; co-development of the open-source tool coorsim; PhD project on multimodal coordination in the TikTok migration debate."
 industry = [
   "Drive 10 research projects end to end (3 as lead, 7 as co-author) in international, cross-institutional teams, from scoping to delivery; 20+ talks at international conferences (e.g., ICA and AoIR)",
   "Design and run scalable data pipelines with Git/GitHub-based workflows: cross-platform, multilingual data collection via APIs and scraping, and multimodal analysis on cloud/HPC infrastructure",
@@ -145,56 +146,21 @@ role = "Research Associate"
 unit = "Research unit “Method Lab”"
 start = "2025-12"
 end = "present"
+academic = "Methodological support for researchers across the institute: methods consulting, a workshop program of about five workshops a year with internationally renowned experts, and a self-study resource collection covering six methods, from automated content analysis to ethnography and survey research."
 industry = [
   "Serve as the go-to internal consultant on research methods for ~100 researchers, advising stakeholders across all research groups on analytical approaches",
   "Run the institute's methods enablement program: assessed training needs and built a curriculum of ~5 workshops a year (~20 participants each), planned and delivered end to end, including sessions with internationally renowned experts",
   "Built and maintain a self-service knowledge base (R bookdown website): hundreds of curated resources across 6 methods, from automated content analysis to ethnography and survey research",
 ]
 
-[[experience]]
-org = "Weizenbaum Institute"
-location = "Berlin"
-role = "Student Assistant"
-unit = "Research groups “Digitization and Transnational Public Spheres” and “Digital Citizenship”"
-start = "2020-10"
-end = "2023-01"
-audience = ["academic"]
-
-# Industry CV: all student jobs and the internship in one entry.
+# All student jobs and the internship in one entry.
 [[experience]]
 role = "Student Assistant & Academic Intern"
 unit = "Weizenbaum Institute, Berlin · Heinrich Böll Foundation, Berlin · Haifa Centre for German and European Studies, Israel · Friedrich Schiller University Jena"
+academic = "Research assistance in projects on digital public spheres and digital citizenship, and support for research, teaching and student affairs."
 start = "2018-11"
 end = "2023-01"
 industry = []
-audience = ["industry"]
-
-[[experience]]
-org = "Heinrich Böll Foundation"
-location = "Berlin"
-role = "Student Assistant"
-academic = "Working in undergraduate and graduate support for the Office of Student Affairs."
-start = "2020-07"
-end = "2021-12"
-audience = ["academic"]
-
-[[experience]]
-org = "Haifa Centre for German and European Studies"
-location = "Israel"
-role = "Academic Intern"
-academic = "Support of academic and administrative coordination and assistance in the research and teaching activities of the Institute."
-start = "2019-10"
-end = "2020-02"
-audience = ["academic"]
-
-[[experience]]
-org = "Friedrich Schiller University Jena"
-location = "Jena"
-role = "Student Assistant"
-academic = "Employment at the Institute of Communication Science. Support of the scientific work of the Institute."
-start = "2018-11"
-end = "2019-03"
-audience = ["academic"]
 
 # ---------------------------------------------------------------------------
 # Leadership & service (academic CV: "Academic community"): role and optional
@@ -214,6 +180,11 @@ text = "Q1 journals (Information, Communication & Society; Communication Methods
 [[service]]
 role = "Working groups"
 text = "Member of the institute's working groups on AI, Open Research and Career Development"
+audience = ["academic"]
+
+[[service]]
+role = "Memberships"
+text = "International Communication Association (ICA); German Communication Association (DGPuK) and European Communication Research and Education Association (ECREA) via the Weizenbaum Institute"
 audience = ["academic"]
 
 # ---------------------------------------------------------------------------
