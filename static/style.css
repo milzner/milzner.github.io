@@ -266,13 +266,13 @@ ul.refs { list-style: none; padding-left: 0; }
 .dated li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s5); margin-bottom: var(--s4); }
 
 /* Work (CV highlights) */
-.work { padding-block: var(--s5); border-top: 1px solid var(--line); }
-.work:first-child { border-top: 0; padding-top: 0; }
-.work-meta { font-size: var(--fs-xs); color: var(--muted); margin-bottom: var(--s2); }
-.work h3 { font-weight: 400; margin-bottom: var(--s1); }
-.work h3 + p { margin-bottom: 0; }
-.links { margin-top: var(--s2); }
-.works + .more { margin-top: var(--s2); }
+/* Projects use the entry layout; status and venue wrap in the date column */
+.works .date { white-space: normal; }
+.works .status { margin-bottom: var(--s1); }
+.works .entry h3 { margin-bottom: var(--s1); }
+.works .entry p { margin: 0; }
+.works .entry .links { margin-top: var(--s2); }
+.works + .more { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); }
 
 /* =========================================================================
    CV
@@ -378,7 +378,7 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .lede { margin-top: var(--s3); }
   .page-header .info { margin-top: var(--s5); }
   .block h2 { break-after: avoid; }
-  .refs li, .dated li, .work, .bullets li { break-inside: avoid; }
+  .refs li, .dated li, .works .entry, .bullets li { break-inside: avoid; }
   .entry h3, .entry .muted { break-after: avoid; }
   .date, .skills dt { white-space: normal; }
   .entry { padding-block: var(--s2); grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s1) var(--s4); }
@@ -387,8 +387,6 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .refs li, .dated li { margin-bottom: var(--s2); }
   .bullets { padding-left: 1.3em; }
   .bullets li { margin-bottom: var(--s1); }
-  .work { padding-block: var(--s3); }
-  .work:first-child { padding-top: 0; }
   a { text-decoration: none; }
 }
 

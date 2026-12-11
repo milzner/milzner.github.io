@@ -151,16 +151,12 @@ def link_list(links: list[dict]) -> str:
 STATUS_LABEL = {"published": "Published", "accepted": "Accepted", "ongoing": "Ongoing"}
 
 
-def project_meta(p: dict) -> str:
-    venue = f" · {e(p['venue'])}" if p.get("venue") else ""
-    return f'<span class="status status-{p["status"]}">{STATUS_LABEL[p["status"]]}</span>{venue}'
-
-
 def project(p: dict) -> str:
-    findings = f' {e(p["findings"])}' if p.get("findings") else ""
+    """Like an experience entry: status and venue on the left, title and summary on the right."""
+    venue = f'<br>{e(p["venue"])}' if p.get("venue") else ""
+    meta = f'<span class="status status-{p["status"]}">{STATUS_LABEL[p["status"]]}</span>{venue}'
     links = f'<p class="links">{link_list(p["links"])}</p>' if p.get("links") else ""
-    return (f'<article class="work"><p class="work-meta">{project_meta(p)}</p><h3>{e(p["title"])}</h3>'
-            f'<p>{e(p["summary"])}{findings}</p>{links}</article>')
+    return entry(meta, e(p["title"]), f'<p>{e(p["summary"])}</p>{links}')
 
 
 def project_list(projects: list[dict]) -> str:
