@@ -413,8 +413,8 @@ def report_cards(reports: list[dict]) -> str:
     return f'<ul class="report-cards">{cards}</ul>'
 
 
-REPORTS_LEDE = ("I turn my research into short, evidence-based reports: what happened, how I found it, "
-                "and how confident I am. Written for trust & safety teams, journalists and policymakers.")
+REPORTS_LEDE = ("Short evidence-based reports from my research: what happened and how I found it. "
+                "For trust & safety, journalism and policy.")
 
 
 def reports_index(reports: list[dict], profile: dict) -> str:
