@@ -144,15 +144,18 @@ def mail_link(profile: dict, label: str = "") -> str:
 
 
 def link_list(links: list[dict]) -> str:
-    """Links joined by middots; a link without `url` (not online yet) shows as plain text."""
-    return " · ".join(
-        f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' if l.get("url") else escape(l["label"]) for l in links
-    )
+    return " · ".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in links)
 
 
 def project(p: dict) -> str:
     """Like an experience entry: short title on the left, summary on the right."""
-    links = f'<p class="links">{link_list(p["links"])}</p>' if p.get("links") else ""
+    # Small outlined pills; one without `url` (not online yet) is a placeholder.
+    pills = "".join(
+        f'<a class="paper" href="{escape(l["url"])}">{escape(l["label"])}</a>' if l.get("url")
+        else f'<span class="paper">{escape(l["label"])}</span>'
+        for l in p.get("links", [])
+    )
+    links = f'<p class="links">{pills}</p>' if pills else ""
     return entry(e(p["title"]), "", f'<p>{e(p["summary"])}</p>{links}')
 
 

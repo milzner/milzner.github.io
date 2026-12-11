@@ -269,8 +269,14 @@ td.date { white-space: nowrap; }
 /* Projects use the entry layout: short title in the date column */
 .works .entry h3 { margin-bottom: var(--s1); }
 .works .entry p { margin: 0; }
-/* Paper links in the accent colour; a placeholder (no url yet) is the same colour, not underlined */
-.works .entry .links, .works .entry .links a { margin-top: var(--s2); color: var(--accent); }
+.works .entry .links { margin-top: var(--s2); display: flex; flex-wrap: wrap; gap: var(--s2); }
+/* Paper links: small outlined pills in the accent colour */
+.paper {
+  display: inline-block; font-size: var(--fs-xs); line-height: 1.5;
+  padding: 0 var(--s2); border: 1px solid var(--accent); border-radius: var(--pill);
+  color: var(--accent); text-decoration: none;
+}
+a.paper:hover { background: var(--accent); color: #fff; }
 .works + .more { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line); }
 
 /* =========================================================================
