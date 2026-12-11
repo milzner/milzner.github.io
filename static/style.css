@@ -193,6 +193,8 @@ nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-under
 .home .intro .actions { margin: auto 0 0; padding-top: var(--s5); }
 .home .button { font-size: var(--fs-md); padding: var(--s1) var(--s4); }
 .home-image { align-self: center; }
+/* Placeholder until there is a photo: an outline of the picture's size */
+div.home-image { aspect-ratio: 1 / 1; border: 1px solid var(--line); }
 .home-image { width: 100%; height: auto; display: block; }
 
 
