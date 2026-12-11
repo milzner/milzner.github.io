@@ -30,7 +30,6 @@ SITE_URL = "https://milzner.github.io"
 AUDIENCES = {"industry", "academic"}
 # Changes with the stylesheet's content, so browsers fetch a new version instead of a cached one.
 CSS_VERSION = hashlib.sha256((STATIC / "style.css").read_bytes()).hexdigest()[:10]
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
 # --------------------------------------------------------------------------
@@ -76,10 +75,11 @@ def for_audience(entries: list[dict], audience: str) -> list[dict]:
 
 
 def month(value: str) -> str:
+    """'2026-06' -> '06.2026'; 'present' stays."""
     if value == "present":
         return value
     y, m = value.split("-")
-    return f"{MONTHS[int(m) - 1]} {y}"
+    return f"{m}.{y}"
 
 
 def span(entry: dict) -> str:

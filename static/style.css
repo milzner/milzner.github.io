@@ -369,7 +369,7 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
     --bg: #fff; --text: #000; --muted: #444; --line: #bbb; --rule: #000; --soft: #eee;
     --fs-xs: 8pt; --fs-sm: 9pt; --fs-md: 9.5pt; --fs-xl: 20pt;
     --s5: 0.7rem; --s6: 1rem; --s7: 1.1rem; --s8: 1.2rem;
-    --label-col: 6.5rem;
+    --label-col: 7.25rem;
   }
   body { line-height: 1.4; }
   .site-header, .site-footer, .no-print, .skip { display: none !important; }
@@ -381,8 +381,8 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .block h2 { break-after: avoid; }
   .list .entry, .works .entry, .bullets li { break-inside: avoid; }
   .entry h3, .entry .muted { break-after: avoid; }
-  .entry { padding-block: var(--s2); grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s1) var(--s4); }
-  .skills { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2) var(--s4); }
+  .entry { padding-block: var(--s2); grid-template-columns: 7.25rem minmax(0, 1fr); gap: var(--s1) var(--s4); }
+  .skills { grid-template-columns: 7.25rem minmax(0, 1fr); gap: var(--s2) var(--s4); }
   .list .entry { padding-block: var(--s2); }
   .bullets { padding-left: 1.3em; }
   .bullets li { margin-bottom: var(--s1); }
