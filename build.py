@@ -259,7 +259,6 @@ def page(*, path: str, title: str, description: str, body: str, profile: dict,
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{SITE_URL}{path}">
-{f'<meta property="og:image" content="{SITE_URL}{escape(profile["share_image"])}">' if profile.get("share_image") else ""}
 <meta name="color-scheme" content="light dark">
 {'<meta name="robots" content="noindex">' if noindex else ""}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

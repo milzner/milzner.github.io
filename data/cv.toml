@@ -13,8 +13,6 @@ email = "miriam.milzner@gmail.com"
 # Without one, its column on the right stays empty.
 # photo = "/img/portrait.jpg"
 # photo_alt = "Portrait of Miriam Milzner"
-# Image shown when the site is shared (social media can't show SVG).
-share_image = "/img/og.png"
 
 # Short headline (CV and search/preview description) and the home page intro in first person.
 headline_home = "PhD candidate and computational social scientist studying coordination, manipulation and harm in digital public communication"
