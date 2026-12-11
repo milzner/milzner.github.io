@@ -7,6 +7,7 @@ Standard library only (Python >= 3.11). Output goes to _site/.
     python3 build.py --serve    # build incl. draft reports and preview on http://localhost:8000
 """
 
+import hashlib
 import json
 import shutil
 import sys
@@ -21,6 +22,8 @@ STATIC = ROOT / "static"
 OUT = ROOT / "_site"
 SITE_URL = "https://milzner.github.io"
 AUDIENCES = {"industry", "academic"}
+# Changes with the stylesheet's content, so browsers fetch a new version instead of a cached one.
+CSS_VERSION = hashlib.sha256((STATIC / "style.css").read_bytes()).hexdigest()[:10]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -260,7 +263,7 @@ def page(*, path: str, title: str, description: str, body: str, profile: dict,
 <meta name="color-scheme" content="light dark">
 {'<meta name="robots" content="noindex">' if noindex else ""}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={CSS_VERSION}">
 {ld}
 </head>
 <body>
