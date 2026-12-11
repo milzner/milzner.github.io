@@ -106,7 +106,7 @@ level = "A2"
 [[projects]]
 title = "Attributing coordinated manipulation online"
 status = "published"
-summary = "We developed a model and typology that link a campaign's observable scale, elaborateness and disguise to the resources, stakes and strategies of the actors behind it."
+summary = "We developed a typology that links a campaign's observable scale, elaborateness and disguise to the resources, stakes and strategies of the actors behind it."
 links = [{ label = "Read the paper", url = "https://doi.org/10.1177/14614448251350100" }]
 
 [[projects]]
@@ -120,7 +120,7 @@ links = [{ label = "Read the paper (forthcoming)" }]
 [[projects]]
 title = "Multimodality and inauthenticity"
 status = "ongoing"
-summary = "In my PhD project, I build multiplex coordination networks (multimodal) and assess detected communities by weak indicators of deception, content, motive and orchestration."
+summary = "I build multiplex coordination networks (multimodal) and assess detected communities by weak indicators of deception, content, motive and orchestration."
 # TODO: add the DOI as `url` once the paper is online.
 links = [{ label = "Read the paper (forthcoming)" }]
 
