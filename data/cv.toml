@@ -20,9 +20,9 @@ headline = "PhD candidate and research associate studying information integrity 
 # Home page intro, in first person.
 
 intro = [
-  "I am a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute. I study information integrity and online harms: how information is spread, amplified and distorted across platforms, and when that causes harm.",
-  "In my current projects, I detect coordinated (inauthentic) behavior and manipulation online at scale with multiplex networks and text-as-data methods, and assess what I find with validated LLM annotation and close reading. Finding patterns is only the first step; judging what they mean takes careful, transparent interpretation. Trained as a communication scientist and in computational methods, I bring both together.",
-  "How I work matters to me as much as what I find. I build reproducible pipelines, share my code openly and develop open-source tools. Agentic coding with Claude Code is a standard part of my workflow: it lets me iterate quickly while keeping every step transparent and checkable. In the Weizenbaum Institute's working groups on AI and Open Research, I work with colleagues on how to put these practices in place rigorously and at scale across a research institution.",
+  "I'm a PhD candidate at Freie Universität Berlin and a research associate at the Weizenbaum Institute. I'm interested in what happens to information online: how it spreads, who amplifies it, how it gets distorted, and when that turns into harm.",
+  "Right now, that means tracing coordinated campaigns across platforms. Multiplex networks and natural language processing help me find patterns at scale; validated LLM annotation and close reading help me understand what they mean. I trained in communication science and computational methods, and my work draws on both.",
+  "I care as much about how research is done as about what it finds. I build reproducible pipelines, share my code openly and work with coding agents every day: I design the workflows, orchestrate the agents and critically evaluate what they produce. In the Weizenbaum Institute's working groups on AI and Open Research, I work with colleagues on how to put these practices in place rigorously and at scale across a research institution.",
 ]
 
 [[profile.links]]
