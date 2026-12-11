@@ -252,7 +252,7 @@ ul.refs { list-style: none; padding-left: 0; }
 .links { margin-top: var(--s3); }
 
 /* Dated rows: date left in mono, details right */
-.date { font: 400 var(--fs-xs) / 1.6 var(--font-mono); color: var(--muted); white-space: nowrap; }
+.date, .skills dt { font: 400 var(--fs-xs) / 1.6 var(--font-mono); color: var(--muted); white-space: nowrap; }
 .entry {
   display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s1) var(--s5);
   padding-block: var(--s5); border-top: 1px solid var(--line);
@@ -287,8 +287,7 @@ ul.refs { list-style: none; padding-left: 0; }
 .cv-switch [aria-selected="true"]:hover { color: #fff; }
 .cv-panel[hidden] { display: none; }
 
-.skills { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--s3) var(--s5); margin: 0; }
-.skills dt { color: var(--muted); }
+.skills { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--s3) var(--s5); margin: 0; }
 .skills dd { margin: 0; }
 
 /* =========================================================================
@@ -379,10 +378,10 @@ table.index { width: 100%; min-width: 36rem; border-collapse: collapse; }
   .block h2 { break-after: avoid; }
   .refs li, .dated li, .work, .bullets li { break-inside: avoid; }
   .entry h3, .entry .muted { break-after: avoid; }
-  .date { white-space: normal; }
+  .date, .skills dt { white-space: normal; }
   .entry { padding-block: var(--s3); grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s1) var(--s4); }
   .dated li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s4); }
-  .skills { grid-template-columns: 8rem minmax(0, 1fr); gap: var(--s2) var(--s4); }
+  .skills { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2) var(--s4); }
   .refs li, .dated li { margin-bottom: var(--s2); }
   .work { padding: var(--s3); }
   a { text-decoration: none; }
