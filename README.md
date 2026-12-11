@@ -47,6 +47,8 @@ To add a report, create `data/reports/<slug>.toml` (the slug becomes the URL
 `/reports/<slug>/`) with the keys `load_reports()` in `build.py` requires. A filled-in
 example with comments is in the git history: `git show cb73d71:data/reports/wikipedia-coordination.toml`.
 The overview page `/reports/` picks it up automatically once `draft = false`.
+Optional threat-report sections: `[[tactics]]` (DISARM tactics and techniques), `breakout` +
+`impact` (Ben Nimmo's Breakout Scale, 1–6) and `attribution` + `attribution_confidence`.
 
 ## Local development
 

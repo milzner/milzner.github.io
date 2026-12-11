@@ -365,6 +365,18 @@ CONFIDENCE = {
 }
 
 
+# Ben Nimmo's Breakout Scale (Brookings, 2020): how far an operation spread.
+BREAKOUT = {
+    1: "One platform, no breakout beyond one community",
+    2: "One platform with breakout, or several platforms without",
+    3: "Several platforms, several breakouts",
+    4: "Breakout into mainstream media",
+    5: "Amplified by high-profile figures",
+    6: "Policy response or call for violence",
+}
+DISARM_URL = "https://github.com/DISARMFoundation/DISARMframeworks"
+
+
 def load_reports() -> list[dict]:
     reports = []
     for path in sorted((ROOT / "data" / "reports").glob("*.toml")):
@@ -377,6 +389,12 @@ def load_reports() -> list[dict]:
             raise DataError(f"{path.name}: missing top-level keys {missing} "
                             "(plain keys must come before [[findings]] / [[steps]])")
         levels = [r.get("confidence")] + [f.get("confidence") for f in r.get("findings", [])]
+        if "attribution" in r:
+            levels.append(r.get("attribution_confidence"))
+        if "breakout" in r and (r["breakout"] not in BREAKOUT or "impact" not in r):
+            raise DataError(f"{path.name}: breakout must be 1–6 and needs an impact text")
+        if any(k not in t for t in r.get("tactics", []) for k in ("id", "tactic", "technique", "observed")):
+            raise DataError(f"{path.name}: every [[tactics]] entry needs id, tactic, technique, observed")
         bad = [lvl for lvl in levels if lvl not in CONFIDENCE]
         if bad:
             raise DataError(f"{path.name}: invalid confidence level(s) {bad}")
@@ -395,29 +413,45 @@ def confidence_legend() -> str:
     return f'<ul class="legend" aria-label="Confidence levels">{pills}</ul>'
 
 
-def report_table(reports: list[dict]) -> str:
-    rows = []
-    for r in reports:
-        draft = ' <span class="status status-ongoing">Draft</span>' if r.get("draft") else ""
-        rows.append(
-            f'<tr><td><a href="/reports/{escape(r["slug"])}/">{e(r["title"])}</a>{draft}'
-            f'<span class="muted">{e(r["summary"])}</span></td>'
-            f'<td>{confidence_badge(r["confidence"], "")}</td><td class="date">{month(r["date"])}</td></tr>'
-        )
-    return ('<div class="table-wrap"><table class="index"><thead><tr><th>Report</th><th>Confidence</th>'
-            f'<th>Date</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>{confidence_legend()}')
+def report_cards(reports: list[dict]) -> str:
+    """Each report as a blue card, in the look of the notice box; the whole card is the link."""
+    cards = "".join(
+        f'<li><a class="report-card" href="/reports/{escape(r["slug"])}/">'
+        f'<span class="date">{month(r["date"])}</span>'
+        f'<strong>{e(r["title"])}</strong><span class="summary">{e(r["summary"])}</span></a></li>'
+        for r in reports)
+    return f'<ul class="report-cards">{cards}</ul>'
 
 
 def reports_index(reports: list[dict], profile: dict) -> str:
-    listing = report_table(reports) if reports else '<p class="notice">The first report is in progress.</p>'
+    listing = report_cards(reports) if reports else '<p class="notice">The first report is in progress.</p>'
     body = f"""
 <header class="page-header">
   {page_title("Reports", profile)}
+  <p class="lede">I turn my research into short, evidence-based reports: what happened, how I found it, and how confident I am. Written for trust &amp; safety teams, journalists and policymakers.</p>
 </header>
 {listing}"""
     return page(path="/reports/", title=f"Project reports: {profile['name']}",
                 description=f"Investigation reports by {profile['name']} on coordination and manipulation online.",
                 body=body, profile=profile)
+
+
+def tactics_table(tactics: list[dict]) -> str:
+    rows = "".join(
+        f'<tr><td class="date">{e(t["id"])}</td><td>{e(t["tactic"])}</td>'
+        f'<td>{e(t["technique"])}</td><td>{e(t["observed"])}</td></tr>' for t in tactics)
+    return (f'<p>Tactics and techniques mapped to the <a href="{DISARM_URL}">DISARM Red Framework</a>, '
+            'the shared vocabulary for influence operations modelled on MITRE ATT&amp;CK.</p>'
+            '<div class="table-wrap"><table class="index ttp"><thead><tr><th>ID</th><th>Tactic</th>'
+            f'<th>Technique</th><th>Observed</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def breakout_scale(level: int, impact: str) -> str:
+    current = ' class="current" aria-current="true"'
+    steps = "".join(
+        f'<li{current if n == level else ""}><span class="date">Category {n}</span>{escape(text)}</li>'
+        for n, text in BREAKOUT.items())
+    return f'<p>{e(impact)}</p><ol class="breakout" aria-label="Breakout Scale">{steps}</ol>'
 
 
 def report_page(r: dict, profile: dict) -> str:
@@ -429,6 +463,20 @@ def report_page(r: dict, profile: dict) -> str:
     steps = '<ol class="steps">' + "".join(
         f'<li><strong>{e(s["title"])}</strong><span>{e(s["text"])}</span></li>' for s in r["steps"]
     ) + "</ol>"
+    # Optional threat-report sections: TTPs (DISARM), impact (Breakout Scale), attribution.
+    extra = ""
+    if r.get("tactics"):
+        extra += section("Tactics & techniques", tactics_table(r["tactics"]))
+    if "breakout" in r:
+        extra += section("Impact", breakout_scale(r["breakout"], r["impact"]), "impact")
+    if "attribution" in r:
+        extra += section("Attribution", f'<div class="finding-head">{confidence_badge(r["attribution_confidence"])}</div>'
+                                        f'<p>{e(r["attribution"])}</p>')
+    facts = [("Published", month(r["date"])), ("Author", escape(profile["name"])),
+             ("Overall confidence", confidence_badge(r["confidence"], ""))]
+    if "breakout" in r:
+        facts.append(("Breakout Scale", f'<a href="#impact">Category {r["breakout"]} of 6</a>'))
+    facts.append(("Code & methods", f'<a href="{escape(r["repo"])}">GitHub →</a> · <a href="#methods">Summary</a>'))
     draft = '<p class="notice">Draft: not linked from the site and hidden from search engines.</p>' if r.get("draft") else ""
     methods = f"""<p>{e(r["methods"])}</p>
   <p><a class="button" href="{escape(r["repo"])}">Code, data pipeline &amp; evaluation on GitHub</a></p>
@@ -441,14 +489,13 @@ def report_page(r: dict, profile: dict) -> str:
   <p class="crumb-parent"><a href="/reports/">Reports /</a></p>
   <h1>{e(r["title"])}</h1>
   <p class="lede">{e(r["subtitle"])}</p>
-  {info([("Published", month(r["date"])), ("Author", escape(profile["name"])),
-         ("Overall confidence", confidence_badge(r["confidence"], "")),
-         ("Code & methods", f'<a href="{escape(r["repo"])}">GitHub →</a> · <a href="#methods">Summary</a>')])}
+  {info(facts)}
 </header>
 {section("Bottom line", f'<p class="bluf-text">{e(r["bottom_line"])}</p>{bullets(r["key_findings"])}', cls="bluf")}
 {section("Scope", f'<p>{e(r["scope"])}</p>')}
 {section("What I found", findings)}
 {section("How I found it", steps)}
+{extra}
 {section("What this does and does not show", bullets(r["caveats"]))}
 {section("Implications", bullets(r["implications"]))}
 {section("For technical readers", methods, "methods")}
