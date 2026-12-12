@@ -333,7 +333,7 @@ def cv_header(cv: dict) -> str:
     )
     return f"""
 <header class="page-header cv-header">
-  {page_title("Curriculum Vitae", profile)}
+  {page_title("CV", profile)}
   <p class="lede">{e(profile["headline"])}</p>
   <div class="actions no-print">
     <div class="cv-switch" role="tablist" aria-label="CV version">{tabs}</div>
