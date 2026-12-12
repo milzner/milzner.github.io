@@ -145,7 +145,9 @@ def mail_link(profile: dict, label: str = "") -> str:
 
 
 def link_list(links: list[dict]) -> str:
-    return " · ".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in links)
+    """Links joined by dots; one without `url` (not set up yet) is plain text."""
+    return " · ".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' if l.get("url")
+                      else escape(l["label"]) for l in links)
 
 
 def project(p: dict) -> str:
@@ -539,7 +541,7 @@ def home(cv: dict) -> str:
         "jobTitle": job["role"],
         "worksFor": {"@type": "Organization", "name": job["org"]},
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": x["institution"]} for x in cv["education"]],
-        "sameAs": [l["url"] for l in p.get("links", [])],
+        "sameAs": [l["url"] for l in p.get("links", []) if l.get("url")],
     }
     return page(path="/", title=p["name"], description=plain(p["headline"]),
                 body=body, profile=p, jsonld=jsonld)

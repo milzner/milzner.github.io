@@ -29,10 +29,11 @@ intro = [
 label = "GitHub"
 url = "https://github.com/milzner"
 
+# TODO: add the LinkedIn `url` once the profile exists; until then it shows as plain text.
+[[profile.links]]
+label = "LinkedIn"
+
 # TODO: add if you have them
-# [[profile.links]]
-# label = "LinkedIn"
-# url = "https://www.linkedin.com/in/..."
 # [[profile.links]]
 # label = "Google Scholar"
 # url = "https://scholar.google.com/citations?user=..."
