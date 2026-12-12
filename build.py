@@ -320,7 +320,9 @@ CV_SWITCH_JS = """<script>
 
 
 def cv_header(cv: dict) -> str:
-    profile, job = cv["profile"], current_job(cv)
+    profile = cv["profile"]
+    contact = " · ".join([escape(profile["location"]), mail_link(profile)]
+                         + ([link_list(profile["links"])] if profile.get("links") else []))
     tabs = "".join(
         f'<a role="tab" id="tab-{key}" href="#{key}" aria-controls="{key}" '
         f'aria-selected="{"true" if i == 0 else "false"}">{label}</a>'
@@ -335,12 +337,11 @@ def cv_header(cv: dict) -> str:
 <header class="page-header cv-header">
   {page_title("CV", profile)}
   <p class="lede">{e(profile["headline"])}</p>
+  <p class="contact">{contact}</p>
   <div class="actions no-print">
     <div class="cv-switch" role="tablist" aria-label="CV version">{tabs}</div>
     {downloads}
   </div>
-  {info([("Now", f'{e(job["role"])}, {e(job["org"])}'), ("Location", escape(profile["location"])),
-         ("Email", mail_link(profile)), ("Elsewhere", link_list(profile.get("links", [])))])}
 </header>"""
 
 

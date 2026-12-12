@@ -270,6 +270,8 @@ a.paper:hover { background: var(--accent); color: #fff; }
 /* =========================================================================
    CV
    ========================================================================= */
+.contact { margin-top: var(--s4); font-size: var(--fs-sm); color: var(--muted); }
+.contact a { color: var(--text); }
 .cv-header .actions { justify-content: space-between; margin-top: var(--s6); }
 .cv-switch { display: inline-flex; flex-wrap: wrap; gap: var(--s2); }
 .cv-switch [role="tab"] {
@@ -395,6 +397,7 @@ a.paper:hover { background: var(--accent); color: #fff; }
   .crumb .sep, .crumb-title { display: none; }
   .lede { margin-top: var(--s3); }
   .page-header .info { margin-top: var(--s5); }
+  .contact { margin-top: var(--s2); }
   .block h2 { break-after: avoid; }
   .list .entry, .works .entry, .bullets li { break-inside: avoid; }
   .entry h3, .entry .muted { break-after: avoid; }
