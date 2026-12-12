@@ -377,6 +377,12 @@ a.paper:hover { background: var(--accent); color: #fff; }
   .entry, .skills { grid-template-columns: 1fr; gap: var(--s1); }
   .skills dd { margin-bottom: var(--s3); }
   .contact-mail a { border-radius: 20px; }
+  .cv-header .actions, .cv-switch { flex-wrap: nowrap; }
+  .cv-header .button { white-space: nowrap; }
+  .cv-header .button .long { display: none; }
+}
+@media screen and (max-width: 22rem) {
+  .cv-switch [role="tab"] { font-size: var(--fs-sm); padding-inline: var(--s3); }
 }
 
 /* =========================================================================

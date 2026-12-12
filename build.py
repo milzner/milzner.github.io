@@ -332,7 +332,7 @@ def cv_header(cv: dict) -> str:
     )
     # One download per view; the tab script shows the one that matches the open tab.
     downloads = "".join(
-        f'<a class="button" data-view="{key}" href="/cv/{CV_PDF[key]}" download{" hidden" if i else ""}>Download PDF ↓</a>'
+        f'<a class="button" data-view="{key}" href="/cv/{CV_PDF[key]}" download aria-label="Download PDF"{" hidden" if i else ""}><span class="long">Download </span>PDF ↓</a>'
         for i, (key, _) in enumerate(CV_VIEWS)
     )
     return f"""
