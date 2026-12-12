@@ -368,8 +368,8 @@ a.paper:hover { background: var(--accent); color: #fff; }
   main, .site-footer, .site-header .wrap { padding-inline: var(--s5); }
   nav { gap: var(--s2) var(--s5); }
   .home { grid-template-columns: 1fr; gap: var(--s6); padding-top: 0; }
-  /* Picture (or its placeholder) small, above the text */
-  .home-image, div.home-image { width: 12rem; aspect-ratio: 4 / 3; order: -1; }
+  /* Picture (or its placeholder) full width, above the text */
+  .home-image, div.home-image { width: 100%; aspect-ratio: 4 / 3; order: -1; }
   .home .intro > p:first-of-type { margin-top: 0; }
   .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .block { grid-template-columns: 1fr; gap: var(--s4); }
